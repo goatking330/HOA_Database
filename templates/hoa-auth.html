@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOA Auth Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background:
+                radial-gradient(circle at top right, rgba(99, 102, 241, 0.16), transparent 42%),
+                radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.12), transparent 40%),
+                #f3f4f6;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl border border-gray-100 bg-white">
+        <div class="p-8 lg:p-10 bg-gradient-to-br from-indigo-700 via-indigo-600 to-emerald-600 text-white">
+            <p class="uppercase tracking-[0.2em] text-xs opacity-80">HOA Manager</p>
+            <h1 class="text-3xl lg:text-4xl font-bold mt-4">Welcome to the Admin Portal</h1>
+            <p class="mt-4 text-sm lg:text-base text-indigo-100">
+                Use this screen to sign in, or register the first superadmin for a fresh system.
+            </p>
+            <ul class="mt-8 space-y-2 text-sm text-indigo-100">
+                <li>1. First account must be <strong>superadmin</strong>.</li>
+                <li>2. After setup, only superadmin can create more admins.</li>
+                <li>3. Successful login redirects to dashboard.</li>
+            </ul>
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a href="/dashboard" class="inline-block text-sm px-4 py-2 rounded-lg bg-white/15 hover:bg-white/25 transition-colors">
+                    Back To Dashboard
+                </a>
+            </div>
+        </div>
+
+        <div class="p-8 lg:p-10">
+            <div class="inline-flex p-1 bg-gray-100 rounded-xl">
+                <button id="loginTabBtn" type="button" class="px-4 py-2 text-sm font-semibold rounded-lg tab-active">Login</button>
+                <button id="registerTabBtn" type="button" class="px-4 py-2 text-sm font-semibold rounded-lg text-gray-700">Register</button>
+            </div>
+
+            <div id="globalStatus" class="mt-4 text-sm min-h-6"></div>
+
+            <form id="loginForm" class="mt-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                    <input id="loginUsername" type="text" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input id="loginPassword" type="password" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <button type="submit" class="w-full px-4 py-2 rounded-lg text-white font-semibold bg-indigo-600 hover:bg-indigo-700">
+                    Sign In
+                </button>
+            </form>
+
+            <form id="registerForm" class="mt-6 space-y-4 hidden">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input id="registerFullName" type="text" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                    <input id="registerUsername" type="text" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input id="registerPassword" type="password" minlength="8" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                        <input id="registerConfirmPassword" type="password" minlength="8" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Role</label>
+                    <select id="registerRole" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="superadmin">Superadmin</option>
+                        <option value="staff">Staff</option>
+                        <option value="approver">Approver</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full px-4 py-2 rounded-lg text-white font-semibold bg-emerald-600 hover:bg-emerald-700">
+                    Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const loginTabBtn = document.getElementById("loginTabBtn");
+        const registerTabBtn = document.getElementById("registerTabBtn");
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+        const statusBox = document.getElementById("globalStatus");
+
+        async function redirectIfSessionValid() {
+            try {
+                let response = await fetch("/auth/me", {
+                    cache: "no-store",
+                    credentials: "same-origin"
+                });
+                if (response.status === 401) {
+                    const refreshResponse = await fetch("/auth/refresh", {
+                        method: "POST",
+                        cache: "no-store",
+                        credentials: "same-origin"
+                    });
+                    if (!refreshResponse.ok) {
+                        throw new Error("Invalid session");
+                    }
+                    response = await fetch("/auth/me", {
+                        cache: "no-store",
+                        credentials: "same-origin"
+                    });
+                }
+                if (!response.ok) {
+                    throw new Error("Invalid session");
+                }
+                window.location.replace("/dashboard");
+            } catch (_error) {
+                window.sessionStorage.removeItem("hoa_admin_profile");
+            }
+        }
+
+        function setStatus(message, type = "info") {
+            const classMap = {
+                info: "text-gray-600",
+                success: "text-green-700",
+                error: "text-red-600"
+            };
+            statusBox.className = `mt-4 text-sm min-h-6 ${classMap[type] || classMap.info}`;
+            statusBox.textContent = message || "";
+        }
+
+        function activateTab(tab) {
+            const isLogin = tab === "login";
+            loginForm.classList.toggle("hidden", !isLogin);
+            registerForm.classList.toggle("hidden", isLogin);
+
+            loginTabBtn.classList.toggle("tab-active", isLogin);
+            registerTabBtn.classList.toggle("tab-active", !isLogin);
+            loginTabBtn.classList.toggle("text-gray-700", !isLogin);
+            registerTabBtn.classList.toggle("text-gray-700", isLogin);
+
+            setStatus("");
+        }
+
+        loginTabBtn.addEventListener("click", () => activateTab("login"));
+        registerTabBtn.addEventListener("click", () => activateTab("register"));
+
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            setStatus("Signing in...", "info");
+
+            const username = document.getElementById("loginUsername").value.trim();
+            const password = document.getElementById("loginPassword").value;
+
+            try {
+                const response = await fetch("/auth/login", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, password })
+                });
+                const payload = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(payload.message || "Login failed.");
+                }
+
+                if (payload.admin) {
+                    window.sessionStorage.setItem("hoa_admin_profile", JSON.stringify(payload.admin));
+                }
+                setStatus("Login successful. Redirecting...", "success");
+                setTimeout(() => {
+                    window.location.href = "/dashboard";
+                }, 300);
+            } catch (error) {
+                setStatus(error.message, "error");
+            }
+        });
+
+        registerForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            setStatus("Creating account...", "info");
+
+            const fullName = document.getElementById("registerFullName").value.trim();
+            const username = document.getElementById("registerUsername").value.trim();
+            const password = document.getElementById("registerPassword").value;
+            const confirm = document.getElementById("registerConfirmPassword").value;
+            const role = document.getElementById("registerRole").value;
+
+            if (password.length < 8) {
+                setStatus("Password must be at least 8 characters.", "error");
+                return;
+            }
+            if (password !== confirm) {
+                setStatus("Password and confirm password do not match.", "error");
+                return;
+            }
+
+            try {
+                const response = await fetch("/auth/register", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        full_name: fullName,
+                        username,
+                        password,
+                        role
+                    })
+                });
+                const payload = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(payload.message || "Registration failed.");
+                }
+
+                setStatus("Registration successful. You can now sign in.", "success");
+                document.getElementById("loginUsername").value = username;
+                document.getElementById("loginPassword").value = "";
+                registerForm.reset();
+                activateTab("login");
+            } catch (error) {
+                setStatus(error.message, "error");
+            }
+        });
+
+        redirectIfSessionValid();
+    </script>
+</body>
+</html>

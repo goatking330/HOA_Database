@@ -1,0 +1,548 @@
+
+
+===== PAGE 1 =====
+ 
+ 
+ATENEO DE DAVAO UNIVERSITY 
+E. Jacinto St., 8016 Davao City, Philippines 
+Tel No. +62 (82) 221.2411 local 8313; Fax +63 (82) 221.2413 
+e-Mail:  * www.addu.edu.ph 
+ 
+In Consortium with Ateneo de Zamboanga University and Xavier University 
+Committee on Agenda-Based Research for Engineering (CARE) 
+ 
+ 
+PROCEDURE FOR UNDERGRADUATE THESIS 
+ 
+A thesis study is a requirement for the undergraduate degree in the School of Engineering and 
+Architecture. Upon the approval of the Department Chair, the student may enroll for the 
+Undergraduate Thesis as mandated in their curriculum. The thesis topics shall be based on the 
+research agenda of every department as mandated by the Committee on Agenda-based 
+Research for Engineering (CARE). The student shall get a copy of the CARE Technical 
+Guidelines to the Course Professor, who will provide guidance and support throughout the 
+process. Ideally, the student is expected to finish the thesis in two semesters. Each undergraduate 
+thesis shall follow the following steps before its final recognition: 
+ 
+A. Thesis Title Proposal. This includes the executive summary of the research, which shall 
+be submitted to the course professor one week before the midterm exam. The Executive 
+Summary of the thesis may consist of the following items to be covered (typically no more 
+than three pages in length): 
+1. Name of Students 
+2. Name of Adviser (leave as blank if not yet identified) 
+3. Title of the Research Project 
+4. Background of the Study (This briefly sets the proposed topic in the context of 
+existing work and describes the fundamental problem to be investigated.) 
+5. Statement of the Problem 
+6. Objectives of the Study  
+7. Preliminary Research Plan and Methods 
+8. Facilities, Equipment, Tools, and Materials Required 
+9. Bibliography (min. of 10 published works of literature) 
+ 
+Notes: 
+a. The course professor will choose the adviser, duly approved by the department 
+heads. 
+b. The adviser and the course professor must approve the research title before 
+writing the thesis proposal contents. 
+ 
+B. Thesis Title Proposal Contents  
+ 
+TITLE PAGE 
+TABLE OF CONTENTS 
+LIST OF FIGURES 
+LIST OF TABLES 
+LIST OF EQUATIONS 
+I. INTRODUCTION 
+1.1. Background of the Study 
+
+
+===== PAGE 2 =====
+1.2. Statement of the Problem 
+1.3. Objectives of the Study 
+1.4. Theoretical/Conceptual Framework 
+1.5. Significance of the Study 
+1.6. Scope and Limitations 
+1.7. Definition of Terms 
+ 
+II. REVIEW OF RELATED LITERATURE 
+2.1. Theoretical Background 
+2.2. Review of Related Studies 
+ 
+III. METHODOLOGY 
+3.1. Research Design 
+3.2. Research Procedure 
+3.3. Technical Design Workflow 
+ 
+BIBLIOGRAPHY 
+APPENDICES 
+GANTT CHART 
+ 
+ 
+C. Thesis Proposal Defense. The student shall refer to ITEM B for the content of the thesis 
+proposal. 
+ 
+Notes: 
+a. The written proposal shall be submitted first by the student to the adviser for his/her 
+pre-evaluation and comments. The student must submit a Turnitin report 
+(maximum of 15% similarity index and 20% allowable AI percentage for the whole 
+manuscript) to the course adviser. 
+b. After the approval of the written proposal, the student shall prepare the manuscript 
+for distribution to the panelists. In consultation with the adviser, the course 
+professor will suggest the composition of the technical review committee using 
+the qualifications stated in Appendix A. 
+c. The suggested panelist will receive a formal invitation letter to join the panel. Three 
+(3) panelists are needed for a thesis defense: a panel chair and two (2) members. 
+d. The proponents shall undergo a mock defense to the course professor at least 
+seven (7) days before the scheduled proposal defense. At the same time, once the 
+presentation is approved, the proponents will distribute the proposal manuscript to 
+panel members at least seven (7) days before the scheduled proposal defense, 
+together with the necessary rubrics (Oral and Written Proposal Rubrics) for grading 
+purposes. 
+e. The student must fill out three (3) copies of CARE FORM 1.1: APPROVAL FOR 
+RESEARCH PROPOSAL PRESENTATION and submit it to the course professor 
+and SEA Administrative Assistant at least three (3) days before the presentation. 
+The panel chair and members may opt to sign using an electronic signature. 
+f. During the proposal defense, the Technical Review Panel shall make oral/written 
+comments, recommendations, and suggestions, which the adviser will consolidate 
+and document. The documented report will be given to the student as a guide for 
+incorporating the revisions and as a basis for the panel members to approve the 
+proposal. 
+g. After the student attends to the recommendations and revisions, the revised 
+manuscripts shall be sent to the panelists for approval. If no further 
+recommendations are specified, the student will let the technical review panel sign 
+
+
+===== PAGE 3 =====
+the CARE FORM 1.2: APPROVAL OF RESEARCH PROPOSAL. Electronic 
+signatures are not allowed in the CARE Form 1.2. 
+h. The course professor shall submit the student’s final grade only after all 
+requirements have been fulfilled, including the softcopy of the following: signed 
+CARE FORM 1.2: APPROVAL OF RESEARCH PROPOSAL, Turnitin report, 
+revised proposal manuscript, consolidated responses to the recommendations and 
+comments, and the official receipt as proof of payment. 
+ 
+D. Change of Panel and/or Adviser. For reasons deemed necessary (e.g., faculty on leave, 
+sickness, change of topic interest, etc.), a panel and/or adviser change is possible with 
+the course professor's and department chair's approval. The student must prepare a filled-
+out CARE FORM 3.1 REQUEST FOR CHANGE OF ADVISER and CARE FORM 3.2 
+REQUEST FOR CHANGE OF PANEL for change of adviser and panel, respectively.  
+ 
+E. Thesis Final Defense Contents. The final research paper is categorized as Project 
+Study/Thesis, Software Development, and Feasibility Study. The contents of each are 
+presented as follows. 
+ 
+1. For Project Study/Thesis 
+TITLE PAGE 
+ABSTRACT (must be one page only and a maximum of 300 words) 
+ACKNOWLEDGEMENT 
+TABLE OF CONTENTS 
+LIST OF FIGURES 
+LIST OF TABLES 
+LIST OF EQUATIONS 
+I. INTRODUCTION 
+1.1. Background of the Study 
+1.2. Statement of the Problem 
+1.3. Objectives of the Study 
+1.4. Theoretical/Conceptual Framework 
+1.5. Significance of the Study 
+1.6. Scope and Limitation 
+1.7. Definition of Terms 
+ 
+II. REVIEW OF RELATED LITERATURE 
+2.1. Theoretical Background 
+2.2. Review of Related Studies 
+ 
+III. METHODOLOGY 
+3.1. Research Design 
+3.2. Research Procedure 
+3.3. Technical Design Workflow 
+ 
+IV. RESULTS AND DISCUSSION 
+ 
+V. CONCLUSION AND RECOMMENDATION 
+ 
+BIBLIOGRAPHY 
+APPENDICES 
+CURRICULUM VITAE 
+ 
+2. For Software Development 
+
+
+===== PAGE 4 =====
+TITLE PAGE 
+ABSTRACT (must be one page only and a maximum of 300 words) 
+ACKNOWLEDGEMENT 
+TABLE OF CONTENTS 
+LIST OF FIGURES 
+LIST OF TABLES 
+LIST OF EQUATIONS 
+I. INTRODUCTION 
+1.1. Background of the Study 
+1.2. Statement of the Problem 
+1.3. Objectives of the Study 
+1.4. Theoretical/Conceptual Framework 
+1.5. Significance of the Study 
+1.6. Scope and Limitation 
+1.7. Definition of Terms 
+ 
+II. REVIEW OF RELATED LITERATURE 
+2.1. Theoretical Background 
+2.2. Review of Related Studies 
+ 
+III. METHODOLOGY 
+3.1. System Methodology 
+3.2. System Requirements 
+ 
+3.2.1 System Perspective 
+ 
+3.2.2 Description of the System 
+ 
+3.2.3 User Classes and Characteristics 
+ 
+3.2.4 Operating Environment 
+ 
+3.2.5 Design and Implementation Constraints 
+3.3. Work Breakdown Structure 
+ 
+IV. RESULTS AND DISCUSSION 
+4.1 The Existing System 
+4.1.1 Company Background 
+4.1.2 Description of the System 
+4.1.3 Inputs 
+4.1.4 Processes 
+4.1.5 Files 
+4.1.6 Outputs 
+4.1.7 Data Flow Diagram 
+4.1.8 Problem Areas 
+4.2 Proposed System 
+4.2.1 System Overview 
+4.2.2 Systems Objective 
+4.2.3 System Scope 
+4.2.4 System Justification 
+4.2.5 Data Flow Diagram 
+4.3 Design 
+4.3.1 Standard and Conventions 
+4.3.2 Data Specifications 
+4.3.2.1 Unified Modeling Language (UML) 
+4.3.2.2 Normalization 
+4.3.2.3 Table/File Layout 
+4.3.3 Screen Specifications 
+
+
+===== PAGE 5 =====
+4.3.4 Report/Form Specifications 
+4.3.5 Visual Table of Contents 
+4.3.6 Program Specifications 
+4.4 Implementation 
+4.4.1 System Coding 
+4.4.1.1 Programming Language 
+4.4.1.2 Special Purpose Language Tools 
+4.4.2 System Testing 
+4.4.2.1 Testing Objectives 
+4.4.2.2 Test Case Design 
+4.4.2.2.1 White Box and Black Box Testing 
+4.4.2.2.2 Testing Requirements 
+4.4.2.3 Test Plan 
+4.4.2.3.1 Testing Stages 
+4.4.2.3.2 Testing Schedules 
+4.4.2.4 System Implementation 
+4.4.2.4.1 Resource Requirements 
+4.4.2.4.1.1 Hardware Requirements 
+4.4.2.4.1.2 Software Requirements 
+4.4.2.4.2 Installation Plans 
+4.4.2.4.3 System Maintenance Process and 
+Management 
+4.5 Cost Benefit Management 
+ 
+V. CONCLUSION AND RECOMMENDATION 
+ 
+REFERENCES 
+BIBLIOGRAPHY 
+APPENDICES 
+PROGRAM OUTPUT 
+SOURCE CODE 
+CURRICULUM VITAE 
+ 
+3. For Feasibility Study 
+TITLE PAGE 
+ABSTRACT (must be one page only and a maximum of 300 words) 
+ACKNOWLEDGEMENT 
+TABLE OF CONTENTS 
+LIST OF FIGURES 
+LIST OF TABLES 
+LIST OF EQUATIONS 
+I. INTRODUCTION 
+1.1. Background of the Study 
+1.2. Statement of the Problem 
+1.3. Objectives of the Study 
+1.4. Theoretical/Conceptual Framework 
+1.5. Significance of the Study 
+1.6. Scope and Limitation 
+1.7. Definition of Terms 
+ 
+II. REVIEW OF RELATED LITERATURE 
+2.1. Theoretical Background 
+2.2. Review of Related Studies 
+
+
+===== PAGE 6 =====
+ 
+III. METHODOLOGY 
+3.1. Research Design 
+3.2. Research Procedure 
+3.3. Technical Design Workflow 
+ 
+IV. RESULTS AND DISCUSSION 
+4.1. Market Study 
+4.2. Technical Study 
+4.3. Financial Study 
+4.4. Management Study 
+4.5. Socio-Economic Study 
+….. (other required studies) 
+ 
+V. CONCLUSION AND RECOMMENDATION 
+ 
+BIBLIOGRAPHY 
+APPENDICES 
+CURRICULUM VITAE 
+ 
+F. Thesis Final Defense. The student shall refer to ITEM E for the final thesis content. 
+ 
+Notes: 
+a. The process follows the same steps as the proposal defense but includes 
+additional requirements. Before the oral research presentation, the proponents 
+must complete CARE Form 2.1: APPROVAL FOR FINAL RESEARCH 
+PRESENTATION. The technical review panel may opt to sign the form 
+electronically.  
+b. If a panelist is unavailable due to unforeseen circumstances during the final 
+presentation, their comments and suggestions should be given to the researchers. 
+However, the panelist must abide by the results determined by the remaining 
+reviewers. 
+c. For record purposes, the proponents should provide a copy of the CARE Form 2.1 
+with the official receipt as proof of payment for the honorarium of the advisory and 
+technical review panel to the SEA Administrative Assistant. 
+d. The manuscript will be approved for binding once the proponents have completed 
+CARE Form 2.2: APPROVAL SHEET, confirming that all recommendations and 
+comments have been addressed. Electronic signatures are not allowed on this 
+form.  
+e. The final manuscript shall follow CARE's Technical Guidelines (APPENDIX B). 
+f. The Course Professor will submit the proponent's grade upon submitting two (2) 
+hardbound manuscripts. The final manuscript shall: 
+i. Abide by the format and content indicated in the undergraduate thesis 
+guidelines. 
+ii. Include the CARE Form 2.2: APPROVAL SHEET after the Title Page. 
+g. Alongside the hardbound manuscripts and equivalent softcopy files, the student 
+must submit a softcopy file of the journal-format summary (CARE Form 4: IEEE 
+Format). 
+ 
+G. Ground Rules for Proposal and Final Paper Presentations. The proponents will be 
+asked to leave the room for the chair and panel members to convene on the outcome of 
+the presentation. The evaluators (technical review panel) will decide whether the paper 
+merits a passing or failing mark. 
+ 
+
+
+===== PAGE 7 =====
+APPENDIX A 
+Composition of the Advisory and Technical Review Panel 
+ 
+A. Qualifications of the Adviser  
+The adviser’s qualifications are as follows: 
+a. Must be a full-time or part-time faculty member of the School of Engineering 
+and Architecture 
+b. Must be a master’s degree holder or have at least three (3) years of industry 
+experience 
+c. Area of expertise must be aligned with the advisee’s thesis topic 
+ 
+Note:  
+The course professor may serve as an adviser if no other alternatives are 
+available. A maximum of three (3) advisees is allowed per adviser.  
+ 
+B. Composition and Qualifications of the Technical Review Panel 
+The technical review panel composition and their qualifications are as follows: 
+a. The technical review panel is composed of one (1) Chairperson and two (2) 
+members of the technical review panel. 
+b. The chairperson must be a full-time department professor and at least have 
+a master’s degree. 
+c. The first member must be an external professional, either from industry, 
+another department, or a different school. 
+d. The second member must be a full-time School of Engineering and 
+Architecture professor with relevant knowledge of the topic. 
+e. The adviser and the course professor shall not be part of the panel. 
+ 
+Note:  
+The 1st and 2nd members of the panel are preferably master’s degree holders or 
+have at least three (3) years of industry experience.  
+ 
+C. Qualifications of the Proofreader 
+The proofreader shall have the following qualifications: 
+a. Must have a degree of at least AB in English, AB Mass Communication, or 
+BS Education Major in English, having expertise in grammar and composition. 
+b. Must be a style reader of an undergraduate thesis and have a track record in 
+editing books, reports, and technical papers. 
+ 
+Note:  
+A contract shall be executed between the proofreader and the proponent to ensure 
+that the edited paper conforms to the requirements of the respective departments. 
+ 
+D. Roles and Responsibilities 
+The functions and tasks of the course professor, adviser, and the technical review 
+panel are defined as follows. 
+ 
+Course Professor: 
+a. Verifies that all students attending the class are enrolled through the class list 
+provided by the Office of the Registrar  
+b. Lectures on the suggested topics on research preparation and content writing 
+c. Identifies co-researchers and provides clarification of roles 
+d. Identifies the adviser and recommends the composition of panelists 
+
+
+===== PAGE 8 =====
+e. Prepares a tentative semester/year schedule of activities for distribution to 
+students and advisers (this schedule will give students an overview of 
+defense and submission timelines, keep advisers informed of their students’ 
+progress, and support follow-up on required submissions) 
+f. Maintains compliance with all CARE forms 
+g. Schedules defenses 
+h. Checks on the paper format following the Technical Guidelines (Appendix B) 
+before binding  
+i. 
+Enforces punctual submission of bound copies 
+j. 
+Submits report regarding honoraria 
+k. Submits hardbound copies to the respective department 
+l. 
+Submits grade rating report 
+m. Reports to the department chair the final list of the student research title, with 
+names of the technical panel reviewers and advisers 
+ 
+Adviser: 
+a. Verifies the feasibility of the research problem 
+b. Works with advisees on the research instruments 
+c. Encourages continuous consultation with advisee 
+d. Chooses the panel chair and members 
+e. Decides on the schedule of the thesis defense 
+f. Attends the presentations of the advisee 
+g. Introduces the advisees and the research title during the proposal and final 
+presentations 
+h. Documents the comments and recommendations of the panel 
+i. 
+Reviews the final manuscript before binding 
+j. 
+Ascertains that all recommendations were incorporated 
+k. Assists in checking on the paper format following the Technical Guidelines 
+(Appendix B) 
+ 
+Chairperson of the Panel: 
+a. Presides during the proposal and final presentation 
+b. Solicits comments, suggestions, and recommendations from the members 
+c. Deliberates and provides consensus on the acceptability of the thesis paper 
+d. Announces the results of the deliberation 
+e. Assists in checking on the paper format following the Technical Guidelines 
+(Appendix B) 
+ 
+Members of the Panel: 
+a. Reviews and makes a thorough critique of the thesis 
+b. Deliberates and provides consensus on the acceptability of the thesis paper  
+c. Assists in checking on the paper format following the Technical Guidelines 
+(Appendix B) 
+ 
+Proofreader: 
+a. Corrects the grammar and spelling of the technical paper 
+b. Consults the proponent on the sentence construction after revisions are made 
+to the paper to maintain technical reliability 
+c. Carries out the proper revisions and returns the paper to the proponent. 
+ 
+Note:  
+The department head may or may not require a proofreader. 
+ 
+ 
+
+
+===== PAGE 9 =====
+APPENDIX B 
+Technical Guidelines for Undergraduate Research 
+ 
+The Committee on Agenda-based Research (CARE) has prepared this compilation to help the 
+student prepare the thesis proposal and final thesis manuscript. 
+ 
+ 
+A. General Guidelines: 
+ 
+1. Use A4 size paper (8.27 x 11.69) and White Bond Paper (at least 70 GSM). 
+2. Observe formal grammar rules. Do not use casual language such as contractions 
+(e.g., don’t). 
+3. Use Arial, size 11 
+4. Margins: 
+i. 
+Left – 1.5 inches   
+Right – 1.25 inches 
+ii. 
+Top – 1.5 inches   
+Bottom – 1.25 inches 
+ 
+Figure 1: Margin and Pagination 
+ 
+ 
+
+
+===== PAGE 10 =====
+B. Sequence and Format of Content of the Thesis (See Attached Sample): 
+ 
+Title Page 
+Approval Page for Acceptance of the Thesis 
+Abstract 
+Acknowledgments 
+Table of Contents 
+List of Figures 
+List of Tables 
+List of Equations 
+Body of the Thesis 
+Bibliography 
+Appendices 
+Curriculum Vitae 
+ 
+C. Pagination: 
+ 
+1. For the preliminary pages (title, approval pages, abstract, acknowledgments, table 
+of contents, list of figures, list of tables), page numbers are written in lowercase 
+Roman numerals on the upper right-hand corner, 1 inch from the edge of the paper. 
+2. In general, page numbers are written in Arabic numerals and are located in the 
+upper right-hand corner, 1 inch from the edge of the paper. 
+3. The page number should be hidden for the first page of every chapter. 
+4. Pagination of the body of the paper is continuous from the first page of Chapter I 
+until the last page of the appendices at the end of the paper. 
+ 
+D. Text Layout: 
+ 
+1. Text Alignment: Justified 
+2. Spacing: 1.5 
+ 
+E. Chapter Numbers and Chapter Titles: 
+ 
+1. Chapters and Titles should all be written in uppercase letters, in bold font, and 
+centered. 
+2. Chapter numbers are written in Roman numerals 
+ 
+F. Indention: 
+ 
+Paragraphs are indented ½” from the margin. It is important to be consistent with the 
+indention throughout the document. 
+G. Appendices: 
+ 
+1. Appendices are attached after the Bibliography or References. Put appendices 
+that you refer to in the text of your thesis. 
+2. Do not capitalize the word appendix when referring to an appendix within the text. 
+3. The list of each appendix is included in the Table of Contents. 
+4. After the Bibliography or References, place a page with the word APPENDICES 
+(all in uppercase letters, in bold font, centered horizontally and vertically on the 
+page) with the page number at the upper right-hand corner. 
+ 
+H. Specific Instructions for the Thesis Manuscripts 
+
+
+===== PAGE 11 =====
+1. Refer to the attached thesis prototypes for examples. 
+2. Edit drafts before submitting to your adviser and panelists. 
+3. Proposal manuscript and thesis journal copies may be ring-bound with a clear front 
+cover (acetate/ transparency). 
+4. The final thesis manuscript must be bound with a blue-colored hardcover. 

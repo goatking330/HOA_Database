@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOA Superadmin View Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f7fb;
+            --panel: #ffffff;
+            --ink: #1d2033;
+            --muted: #6b7287;
+            --line: #e1e3ef;
+            --ok-bg: #dbeafe;
+            --ok-ink: #1d4ed8;
+            --partial-bg: #fef3c7;
+            --partial-ink: #92400e;
+            --need-bg: #fee2e2;
+            --need-ink: #991b1b;
+            --hero-a: #b91c1c;
+            --hero-b: #1d4ed8;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            color: var(--ink);
+            background: linear-gradient(180deg, #efeefe 0%, var(--bg) 40%);
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 24px 16px 36px;
+        }
+
+        .hero {
+            background: linear-gradient(130deg, var(--hero-a), var(--hero-b));
+            color: #fff;
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .hero h1 { margin: 0 0 8px; font-size: 28px; }
+        .hero p { margin: 0; opacity: .92; }
+
+        .cards {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .card .k { color: var(--muted); font-size: 13px; }
+        .card .v { margin-top: 5px; font-size: 22px; font-weight: 800; }
+
+        .section {
+            margin-top: 16px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .section h2 { margin: 0 0 10px; font-size: 18px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+        .pill {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .ok { background: var(--ok-bg); color: var(--ok-ink); }
+        .partial { background: var(--partial-bg); color: var(--partial-ink); }
+        .need { background: var(--need-bg); color: var(--need-ink); }
+
+        ul { margin: 8px 0 0; padding-left: 18px; }
+        li { margin: 6px 0; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="hero">
+            <h1>Superadmin Control View</h1>
+            <p>Purpose: governance, access control, policy enforcement, and system-wide visibility.</p>
+        </header>
+
+        <div class="cards">
+            <div class="card"><div class="k">Identity Governance</div><div class="v">Full Control</div></div>
+            <div class="card"><div class="k">Approvals</div><div class="v">Override + Act</div></div>
+            <div class="card"><div class="k">Security Policy</div><div class="v">Configure + Audit</div></div>
+            <div class="card"><div class="k">System Settings</div><div class="v">Owner Scope</div></div>
+        </div>
+
+        <section class="section">
+            <h2>Capability Matrix (Superadmin)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Area</th>
+                        <th>Expected Permission</th>
+                        <th>Current State</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Create admin accounts</td>
+                        <td>Create `staff` and `approver` users</td>
+                        <td><span class="pill ok">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>Approval decisions</td>
+                        <td>Approve/reject any pending document</td>
+                        <td><span class="pill ok">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>Role-based access policy</td>
+                        <td>View and enforce route-level permissions</td>
+                        <td><span class="pill partial">Backend Ready, UI Thin</span></td>
+                    </tr>
+                    <tr>
+                        <td>Audit and incident management</td>
+                        <td>Central log browser with filters/export</td>
+                        <td><span class="pill partial">Data Ready, UX Needs Work</span></td>
+                    </tr>
+                    <tr>
+                        <td>System configuration controls</td>
+                        <td>Manage env-like settings via UI</td>
+                        <td><span class="pill need">Missing</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Gaps To Build Before Full Superadmin Module</h2>
+            <ul>
+                <li><span class="pill need">Missing</span> Dedicated user management screen: list admins, edit roles, deactivate users.</li>
+                <li><span class="pill need">Missing</span> Secure invite/reset flow for admin onboarding (instead of plain create form).</li>
+                <li><span class="pill partial">Partial</span> Audit trail UI from `audit_trail` table with filters by actor/action/date.</li>
+                <li><span class="pill partial">Partial</span> Approval queue filters by type, uploader, and SLA status.</li>
+                <li><span class="pill need">Missing</span> System health + backup/restore command center with controlled actions.</li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1942 @@
+
+
+===== PAGE 1 =====
+Tree Species Habitat Suitability Prediction for Reforestation Using Remote 
+Sensing 
+ 
+ 
+An Undergraduate Thesis Presented to the Computer Engineering Department  
+of the School of Engineering and Architecture  
+Ateneo de Davao University  
+Davao City 
+ 
+ 
+In Partial Fulfillment of the Requirements for  
+the Degree of Bachelor of Science 
+ in Computer Engineering 
+ 
+ 
+Dahuyag, Jerard Kent 
+ 
+ 
+April 2025 
+ 
+
+
+===== PAGE 2 =====
+ii 
+ 
+ 
+ABSTRACT 
+This study developed a species distribution model (SDM) to predict habitat 
+suitability for selected dipterocarp species in the Talomo-Lipadas watershed in 
+Davao City, Philippines, to support targeted reforestation initiatives. Using remote 
+sensing data and the Random Forest algorithm, the model provided potential 
+distribution and habitat suitability maps for five dipterocarp species: Dipterocarpus 
+grandiflorus (Apitong), Shorea guiso (Guijo), Pentacme contorta (Lauan-puti), 
+Shorea palosapis (Philippine Mahogany), and Shorea polysperma (Tanguile). The 
+presence data were collected from the Global Biodiversity Information Facility 
+(GBIF) and the Department of Environment and Natural Resources (DENR), 
+categorized into individual species, compiled online data, and compiled DENR 
+data. Environmental variables utilized included elevation, aspect, slope, tree 
+canopy cover (tcc), coarse fragment volume (cfvo), and annual precipitation 
+(bio12). The resulting habitat suitability maps highlighted clear patterns influenced 
+primarily by elevation, with dipterocarp species demonstrating higher suitability 
+scores in lowland forests and reduced suitability at higher elevations. Terrain 
+aspect also influenced the distribution, with east-facing slopes showing relatively 
+higher suitability values, suggesting favorable microclimatic conditions. The 
+potential distribution maps, produced through binary classifications, effectively 
+complemented the suitability maps by clearly defining suitable and unsuitable 
+areas. Model accuracy was evaluated using the Area Under the Receiver 
+Operating Characteristic Curve (AUC-ROC) and Area Under the Precision-Recall 
+Curve (AUC-PR). The Random Forest model achieved mean AUC-ROC and AUC-
+PR scores of 0.85 and 0.76, respectively, indicating robust predictive performance. 
+Although the models offer valuable guidance for targeted reforestation planning, 
+their predictions should be validated through field assessments due to the reliance 
+on pseudo-absence data. The study recommends further ground validation of 
+identified suitable locations and highlights the importance of species-specific 
+modeling. Additionally, individual species maps can significantly support 
+stakeholders in making informed decisions by clearly comparing the suitability of 
+multiple species, thereby optimizing reforestation outcomes. 
+ 
+ 
+
+
+===== PAGE 3 =====
+iii 
+ 
+ 
+ACKNOWLEDGMENTS 
+I would like to take this opportunity to thank the people who helped make 
+this study possible.  
+To DENR, thank you for accommodating me and providing me with the 
+necessary data for this study. Your support has been instrumental in ensuring the 
+accuracy and relevance of my research. 
+To my research adviser, Engr. Dexielito Badilles, thank you for lending your 
+time and providing me with invaluable guidance and insights into machine learning 
+and the overall flow of my study. Your dedication to excellence has inspired me 
+throughout my college and thesis journey. 
+To my chair panelist and course instructor, Dr. Eleonor V. Palconit, thank 
+you for helping me kickstart this study by sharing your knowledge in remote sensing 
+and environmental matters. Also, your constant consultations and reminders of 
+requirements and deadlines have kept me on track with my thesis timeline. 
+To my panelists, Engr. Edicio Faller and Engr. John Branzuela, thank you 
+for your constructive feedback and critical insights that helped refine my study. 
+Your expertise and thorough evaluation have significantly contributed to the 
+improvement and rigor of my research. 
+To my family, friends, and loved ones, your unwavering support, patience, 
+and encouragement have been my backbone throughout this journey. Your 
+unconditional love, understanding, and the countless sacrifices you have made to 
+ensure I had the resources and motivation to push through the challenges. Thank 
+you for always believing in me and reminding me to take breaks when I needed 
+them the most. 
+To my classmates, thank you for giving me the push and pressure to work 
+on my thesis. Your competitive spirit and encouragement have driven me to stay 
+on track and continuously improve my work. The shared struggles, insights, and 
+motivation we gave each other made this journey a memorable and fulfilling one. 
+
+
+===== PAGE 4 =====
+iv 
+ 
+ 
+Lastly, to everyone who has, in one way or another, contributed to this 
+study—whether through technical advice, moral support, or simply believing in my 
+capabilities—thank you. This accomplishment is not mine alone but a shared 
+victory with all of you. 
+ 
+ 
+
+
+===== PAGE 5 =====
+v 
+ 
+ 
+TABLE OF CONTENTS 
+CHAPTER 1 ........................................................................................................ 1 
+INTRODUCTION ............................................................................................. 1 
+1.1 Background of the Study ........................................................................ 1 
+1.2 Statement of the Problem ....................................................................... 2 
+1.3 Objectives of the Study ........................................................................... 3 
+1.4 Significance of the Study ........................................................................ 3 
+1.5 Scopes and Limitations of the Study ....................................................... 4 
+1.6 Conceptual Framework ........................................................................... 4 
+1.7 Definition of Terms ................................................................................. 6 
+CHAPTER 2 ........................................................................................................ 9 
+REVIEW OF RELATED LITERATURE ............................................................ 9 
+2.1 Species Distribution Models in Predicting Distribution of Species ........... 9 
+2.2 Maximum Entropy Algorithm (Maxent) .................................................. 10 
+2.3 Important Variables to Consider in Training Species Distribution Models
+ ................................................................................................................... 11 
+2.4 Data Gathering and Preparation Procedure for Species Distribution 
+Models ....................................................................................................... 13 
+2.5 Generation of Pseudo-Absences .......................................................... 14 
+CHAPTER 3 ...................................................................................................... 16 
+METHODOLOGY .......................................................................................... 16 
+3.1 Research Design .................................................................................. 16 
+
+
+===== PAGE 6 =====
+vi 
+ 
+ 
+3.2 Research Locale................................................................................... 16 
+3.3 Research Procedure ............................................................................. 16 
+3.3.1 Gathering of Data .............................................................................. 16 
+3.3.2 Data Preparation ............................................................................... 16 
+3.4 Machine Learning Model ...................................................................... 17 
+3.4.1 Random Forest .................................................................................. 17 
+3.5 Evaluation............................................................................................. 17 
+CHAPTER 4 ...................................................................................................... 19 
+RESULTS AND DISCUSSIONS .................................................................... 19 
+CHAPTER 5 ...................................................................................................... 48 
+CONCLUSION AND RECOMMENDATIONS................................................. 48 
+5.1. Utility and Limitations as a Reforestation Guide ................................... 48 
+5.2. Role and Limitations of Compiled Online Data ..................................... 48 
+5.3. Analysis and Application of DENR Data .............................................. 48 
+5.4. Application of Individual Species Maps for Reforestation Guidance ..... 49 
+5.5 Limitations on Biophysical Limits Data Specific to each Species .......... 49 
+BIBLIOGRAPHY ............................................................................................ 51 
+APPENDIX A ..................................................................................................... 56 
+Letter Sent to DENR in Request for Data ....................................................... 56 
+APPENDIX B ..................................................................................................... 57 
+DENR Data Feature Tables ........................................................................... 57 
+
+
+===== PAGE 7 =====
+vii 
+ 
+ 
+APPENDIX C ..................................................................................................... 59 
+DENR Data Shapefile Maps .......................................................................... 59 
+APPENDIX D ..................................................................................................... 60 
+Online Occurrence Data Feature Tables........................................................ 60 
+APPENDIX E ..................................................................................................... 62 
+Online Occurrence Data Map ........................................................................ 62 
+APPENDIX F ..................................................................................................... 63 
+Earth Engine Data Catalog Dataset Maps ..................................................... 63 
+APPENDIX G .................................................................................................... 67 
+Validation of Evaluation Forms ...................................................................... 67 
+APPENDIX H ..................................................................................................... 70 
+Evaluation Forms ........................................................................................... 70 
+CURRICULUM VITAE ....................................................................................... 83 
+ 
+ 
+ 
+
+
+===== PAGE 8 =====
+viii 
+ 
+ 
+LIST OF FIGURES 
+Figure 1.1 Conceptual Framework Diagram ........................................................ 5 
+Figure 2.1 Flowchart Recommending Proper Use of Species Distribution Models 
+(SDMs) .................................................................................................. 10 
+Figure 2.2 GeoLifeCLEF’s Table of Data Used, Including the Sources .............. 12 
+Figure 4.1 Spearman Correlation Heatmap of the Variables .............................. 20 
+Figure 4.2 Map of bio12 (top left), bio01 (top right), bio05 (bottom left), ............. 21 
+Figure 4.3 Sample Pseudo-absence Layer (Black Areas) Computed from DENR 
+Data. ...................................................................................................... 22 
+Figure 4.4 Apitong HSM .................................................................................... 23 
+Figure 4.5 Apitong PDM .................................................................................... 24 
+Figure 4.6 Guijo HSM ........................................................................................ 25 
+Figure 4.7 Guijo PDM ........................................................................................ 26 
+Figure 4.8 Lauan-puti HSM ................................................................................ 27 
+Figure 4.9 Lauan-puti PDM ................................................................................ 28 
+Figure 4.10 Philippine Mahogany HSM.............................................................. 29 
+Figure 4.11 Philippine Mahogany PDM.............................................................. 30 
+Figure 4.12 Tanguile HSM ................................................................................. 31 
+Figure 4.13 Tanguile PDM ................................................................................. 32 
+Figure 4.14 Compiled Online Occurrence Data HSM ......................................... 33 
+Figure 4.15 Compiled Online Occurrence Data PDM ......................................... 34 
+Figure 4.16 DENR Data (Lauan) Mindanao Only Trained HSM ......................... 35 
+
+
+===== PAGE 9 =====
+ix 
+ 
+ 
+Figure 4.17 DENR Data (Lauan) Mindanao Only Trained PDM ......................... 36 
+Figure 4.18 DENR Data (Lauan) PH Trained HSM ............................................ 37 
+Figure 4.19 DENR Data (Lauan) PH Trained PDM ............................................ 38 
+Figure 4.20 Habitat Suitability Map of Pentacme contorta Accompanied By 
+Environmental Variable Maps ................................................................ 39 
+Figure 4.21 DENR Data Trained on Mindanao Variables Accompanied by 
+Environmental Variable Maps ................................................................ 40 
+Figure 4.22 Distribution of the Selected Sample Points ..................................... 42 
+Figure A.1 Letter to DENR for Data Request ..................................................... 56 
+Figure C.1 Sample of Agroforestry/Reforestation Locations Shapefile ............... 59 
+Figure C.2 Sample of Watershed Shapefile ....................................................... 59 
+Figure E.1 Map from GBIF of Occurrence Data of All Selected Species ............ 62 
+Figure F.1 Median of Tree Coverage Change Map ............................................ 63 
+Figure F.2 Terrain Slope Map ............................................................................ 64 
+Figure F.3 Soil Coarse Fragments Contents Map .............................................. 64 
+Figure F.4 Terrain Aspect Map .......................................................................... 65 
+Figure F.5 Terrain Elevation Map ...................................................................... 65 
+Figure F.6 Annual Precipitation Map .................................................................. 66 
+ 
+ 
+ 
+
+
+===== PAGE 10 =====
+x 
+ 
+ 
+LIST OF TABLES 
+Table 4.1 Comparison of Habitat Suitability on Selected Points ......................... 41 
+Table 4.2 Resulting Maps Evaluation Form for DENR ....................................... 44 
+Table 4.3 Resulting Maps Evaluation Form for Professionals and Students ...... 46 
+Table B.1 First 25 Rows of DENR Data on Reforestation Sites ......................... 57 
+Table D.1 First 19 Rows of Occurrence Data of Dipterocarpus grandiflorus from 
+GBIF ...................................................................................................... 60 
+ 
+ 
+ 
+
+
+===== PAGE 11 =====
+xi 
+ 
+ 
+LIST OF EQUATIONS 
+Equation 2.1 ...................................................................................................... 11 
+s 
+ 
+ 
+ 
+
+
+===== PAGE 12 =====
+1 
+ 
+ 
+CHAPTER 1 
+INTRODUCTION 
+1.1 Background of the Study 
+ 
+Reforestation is one of the critical initiatives that help mitigate climate 
+change. However, reforestation efforts have faced several challenges that have 
+hindered their effectiveness, with some programs reported to have 75-80% of failed 
+plants. Failures are usually caused by planting only one species of trees, 
+competing needs for land, planting in previously unforested areas, and a lack of 
+aftercare, such as watering seedlings. Even the changing climate makes it difficult 
+for seedlings to survive. Most importantly, only a few survive because the seedlings 
+are unsuitable for their planted area [1]. 
+In the Philippines, the Department of Environment and Natural Resources 
+(DENR) has been actively implementing various reforestation initiatives. These 
+include programs like the National Greening Program (NGP) and the Enhanced 
+National Greening Program (E-NGP). DENR initiated these two Forest and 
+Landscape Restoration (FLR) programs in conjunction with the Department of 
+Agriculture (DA) and the Department of Agrarian Reforms (DAR). The government 
+projects this to rehabilitate 7.1 million hectares of stripped forestlands by 2028 [2]. 
+However, issues like site selection arise from these efforts. National mapping 
+efforts to identify suitable lands for reforestation are necessary [3]. 
+Academic institutions in Davao City also engage in reforestation efforts. 
+One example is the tree-planting activities done by the NSTP program students of 
+Ateneo de Davao University. These students go to sites such as Toril, Davao City 
+to plant trees as their final requirement. The University of Mindanao, for example, 
+offers BS in Forestry. Programs like these are essential in preventing further 
+degradation of our environment. 
+Water availability and quality are better in areas with forest cover [4]. The 
+Talomo-Lipadas watershed has been reported to be in an alarming situation. The 
+watershed faces biodiversity problems because of kaingin, pollution, and illegal 
+logging. The dipterocarp forests are also at risk because of their narrow altitude 
+
+
+===== PAGE 13 =====
+2 
+ 
+ 
+bands due to massive logging and agricultural and timber poaching in the past [5]. 
+Due to these factors, there is a need to rehabilitate the forestry of the area using 
+guided tree-planting and reforestation efforts. 
+Species distribution models (SDMs) have become valuable tools in 
+addressing the impact of climate change on plant biodiversity. These models use 
+environmental data, such as temperature and precipitation, to predict the potential 
+geographic distribution of species under various climate scenarios. By identifying 
+areas where species are likely to persist or shift their ranges, SDMs can inform 
+conservation strategies, such as identifying priority areas for protection, planning 
+reforestation efforts, or implementing habitat management practices. These 
+models provide critical insights for policymakers and conservationists in their 
+efforts to safeguard plant biodiversity in the face of a changing climate [6]. 
+1.2 Statement of the Problem 
+ 
+Reforestation is a critical initiative for mitigating climate change; however, 
+these efforts often face challenges that hinder their effectiveness, including the 
+planting of tree species ill-suited to the environmental conditions of the target areas 
+[1].  
+Despite active reforestation initiatives in the Philippines, including the 
+Talomo-Lipadas watershed, a significant challenge persists in ensuring the 
+success of these efforts due to the planting of tree species that are not optimally 
+suited to the environmental conditions of the target areas. The selection of the 
+optimal tree species is crucial for successful forest regeneration [7].  
+Addressing this issue necessitates the employment of species distribution 
+models tailored to find the right species given the conditions of the prospective 
+area. While Species Distribution Models (SDMs) have been recognized as valuable 
+tools for predicting species distributions, there is a need for SDMs specifically 
+tailored to identify the most suitable dipterocarp species for reforestation initiatives 
+within the unique environmental conditions of the Talomo-Lipadas watershed in 
+Davao City.  
+
+
+===== PAGE 14 =====
+3 
+ 
+ 
+Developing such a model will provide essential information to guide tree-
+planting activities and improve the ecological and economic outcomes of 
+reforestation efforts in the region. Addressing this problem through the 
+development of a targeted species distribution model will provide valuable 
+guidance for government agencies, academic institutions, and other stakeholders 
+involved in reforestation efforts in the Davao Region 
+1.3 Objectives of the Study 
+ 
+The study aims to develop a model capable of predicting the distribution of 
+selected species and assess the effects of each climate variable on its decision. 
+Specifically, the study aims to fulfill these objectives: 
+1. To collect a dataset of selected tree species distribution in Davao City. 
+2. To gather a sufficient number of remote sensing and raster data. Most 
+recent hyperspectral imagery of forests and prospective areas for 
+reforestation in Davao City. 
+3. To generate a map, using QGIS, of occurrences of the selected tree 
+species using Machine Learning. These occurrences will be divided into 5 
+groups: 0-20%. 21-40%, 41-60%. 61-80%, and 81-100% possibility of 
+occurrence. 
+4. To give the best species, which is the most probable to occur, to plant in 
+the area based on the generated map. 
+1.4 Significance of the Study 
+The study aims to aid and guide the reforestation efforts of various 
+Government and Non-Government Units in the Davao Region by proposing a 
+method that combines machine learning and remote sensing to create a species 
+distribution model specifically for tree species used in reforestation efforts. 
+These results will be significant to students in forestry courses and tree-
+planting activities. These students will gain knowledge about the correct species to 
+plant and infer the effect of soil and climate on this decision. They would also save 
+their efforts from planting the wrong trees that would not survive in their chosen 
+
+
+===== PAGE 15 =====
+4 
+ 
+ 
+area. Academic institutions that offer these courses or activities could also benefit 
+by using the results to guide the students in their following reforestation initiatives. 
+Next, government institutions could also benefit from this study by saving costs on 
+failed reforestation efforts. Planting the optimal species would increase 
+survivability, which lessens the need for these government agencies to replant in 
+the area because of dead sprouts. Lastly, the results of this study could help future 
+researchers by providing them with a robust dataset of local remote sensing data 
+and tree species distribution. 
+1.5 Scopes and Limitations of the Study 
+The study will focus on developing a model to assess habitat suitability 
+through the predictive distribution of selected tree species. These selected species 
+are threatened species under the Dipterocarp family, specifically Dipterocarpus 
+grandiflorus (Apitong), Shorea guiso (Guijo), Pentacme contorta (Lauan-puti), 
+Shorea palosapis (Philippine Mahogany), and Shorea polysperma (Tanguile). The 
+training and validation data will be limited to the existing distribution plots from 
+various studies and surveys like GBIF and DENR data, and the one from the study 
+of Ramos, L. et al. [8]. The gathered secondary data from globally and locally 
+available datasets for testing will only comprise that from the Philippines. The 
+success of the model depends on the availability of accurate distribution data. 
+1.6 Conceptual Framework 
+First, Raster data will be gathered from publicly available datasets, like 
+Earth Engine Data Catalog and SoilGrids. The researcher will also collect local 
+government data from DENR. These data will be fed into the species distribution 
+model to be designed by the researcher. 
+ 
+ 
+
+
+===== PAGE 16 =====
+5 
+ 
+ 
+ 
+Figure 1.1 Conceptual Framework Diagram 
+Before being trained on the data, the researcher will manipulate it and give 
+meaning to the relationship between the variables through rasterization and 
+resampling. Vector-based presence data will be converted into point geometries 
+with coordinates to align with the environmental data. Also, the presence points will 
+
+
+===== PAGE 17 =====
+6 
+ 
+ 
+be resampled so only one point will be chosen in the lowest resolution of 
+environmental data. 
+The model is a random forest model trained on environmental data with 
+algorithms used in a lot of modern species distribution models. Then, the results 
+will be formatted to be read by QGIS, an open-source geographic information 
+system. The model's accuracy will be evaluated using two key metrics: the Area 
+Under the Receiver Operating Characteristic Curve (AUC-ROC) and the Precision-
+Recall (PR) curve. An AUC-ROC score of 0.5 suggests the model performs no 
+better than random chance, while a score of 1.0 indicates perfect classification 
+ability. Generally, AUC values above 0.7 or 0.8 are considered indicative of strong 
+model performance. The ROC curve is generated by plotting the true positive rate 
+(sensitivity) against the false positive rate (1 - specificity) across varying threshold 
+levels [9]. 
+1.7 Definition of Terms 
+Area Under Curve (AUC) is a performance metric used to evaluate the accuracy 
+of species distribution models. It represents the ability of the model to distinguish 
+between areas where the species is present and areas where it is absent. 
+Earth Engine Data Catalog is a database managed by Google. This catalog 
+includes over 90 petabytes of curated geospatial datasets, including climate data 
+providing high-resolution climatic variables, such as temperature and precipitation, 
+among the most important environmental predictors for species distribution 
+models. 
+Google Earth Engine (GEE) is a cloud-based geospatial analysis platform that 
+enables large-scale processing of remote sensing and environmental data 
+efficiently. 
+Graphic Information System (GIS) is a computer-based tool for mapping and 
+analyzing spatial data from the real world.  
+Hyperspectral Imagery are imagery derived from spectrometers and sensors that 
+collect information across many narrow spectral bands, allowing the researcher to 
+
+
+===== PAGE 18 =====
+7 
+ 
+ 
+precisely identify surface materials and vegetation types in the areas and how 
+these might affect the presence of certain species of trees. 
+Kaingin is a traditional slash-and-burn agricultural practice that involves cutting 
+down vegetation, letting it dry, and then burning it to clear land for planting crops, 
+which has caused deforestation in the Talomo-Lipadas Watershed area. 
+Machine Learning is a subfield of AI that uses algorithms such as Random Forest 
+trained to create models that learn on patterns in data such as environmental 
+variables and occurrence of certain species. 
+NASA is a U.S. government agency providing crucial remote sensing data for 
+environmental monitoring and research through satellite imagery and earth 
+observation technologies. 
+QGIS is an Open-source geographic information system software that facilitates 
+viewing, analyzing, and processing geospatial data. QGIS can be used to visualize 
+and process environmental and species occurrence data, as well as to create and 
+validate the models. 
+Random Forest Model is a machine learning algorithm that combines multiple 
+decision trees to improve prediction accuracy and reduce model overfitting. These 
+models are common in ecological modeling. 
+Raster Data are commonly used to store remote sensing and imagery data. 
+Basically, they are historical data of past observations. These will be used to train 
+the model. 
+Receiver Operating Characteristics (ROC) - is a graphical plot illustrating the 
+performance of species distribution model at various threshold settings.  
+Remote Sensing - The science of obtaining information about objects or areas 
+from a distance, typically from satellites that sense energy reflected from the Earth.  
+SoilGrids - is a system for global digital soil mapping that provides numerical 
+predictions of soil properties and classes at various depths. It provides soil property 
+information, such as soil texture, soil organic carbon content, or soil pH, which can 
+
+
+===== PAGE 19 =====
+8 
+ 
+ 
+be used as environmental predictors in species distribution models, as soil 
+characteristics often play a crucial role in determining species habitats. 
+Species Distribution Model (SDM) - A quantitative model that aims to predict the 
+geographic distribution of a species across a landscape based on correlations 
+between known species occurrence data and environmental predictor variables 
+like climate, elevation, habitat types, etc. 
+ 
+
+
+===== PAGE 20 =====
+9 
+ 
+ 
+CHAPTER 2 
+REVIEW OF RELATED LITERATURE 
+Ways of utilizing remote sensing technologies for environmental purposes, 
+like species distribution models, are being developed constantly. This chapter 
+examines the literature surrounding the current trends in the use of remote sensing 
+in understanding environmental processes and their effects on plants. From high-
+resolution satellite imagery to temperature and climate data, grasping such 
+technologies sets the stage for the ensuing chapters. 
+2.1 Species Distribution Models in Predicting Distribution of Species 
+ 
+Species distribution models (SDMs) have undergone continuous 
+development over the years and have been widely applied in studies focused on 
+predicting species distributions and assessing the impact of climate change on 
+biodiversity. In the Philippines, SDMs have been used to analyze how climate 
+change affects the geographic range and habitat suitability of threatened forest tree 
+species [10]. They have also been employed in niche modeling to study the 
+distribution of endangered bird species in Negros, as well as to investigate the 
+factors influencing the endemicity of certain species, such as the Philippine 
+Rafflesia [11][12]. 
+Despite their effectiveness in predicting species presence, SDMs have 
+limitations when applied to other ecological parameters. Studies have shown that 
+while these models can estimate occurrence patterns, their accuracy declines 
+when predicting species abundance, population fitness, or genetic diversity. 
+Furthermore, SDMs tend to perform better in single-species analyses compared to 
+multi-species studies, which may indicate a publication bias favoring studies with 
+higher predictive success. Due to these limitations, researchers emphasize that 
+SDM predictions should not be regarded as definitive conclusions but rather as 
+testable hypotheses that require validation through independent field data [13]. 
+
+
+===== PAGE 21 =====
+10 
+ 
+ 
+ 
+Figure 2.1 Flowchart Recommending Proper Use of Species Distribution Models 
+(SDMs) 
+2.2 Maximum Entropy Algorithm (Maxent) 
+The Maximum Entropy (Maxent) model, introduced by Phillips, Anderson, 
+and Schapire in 2006, operates by estimating a probability distribution that 
+maximizes entropy given available constraints. Its fundamental principle involves 
+identifying the probability distribution with the greatest entropy, ensuring the least 
+biased prediction, based on limited known information about species occurrences. 
+Maxent effectively generates predictions about species distribution using only 
+presence data points along with associated environmental predictor variables.  
+
+
+===== PAGE 22 =====
+11 
+ 
+ 
+The Maxent probability distribution closely resembles the Gibbs probability 
+distribution, as both aim to maximize the product of probabilities across the given 
+mmm sample locations, ensuring an optimal representation of the available data. 
+𝑝(𝑥) =
+𝑒𝑥𝑝(𝑐1∗𝑓1(𝑥)+𝑐2∗𝑓2(𝑥)+𝑐3∗𝑓3(𝑥)…𝑐,∗𝑓𝑚(𝑧)
+𝑧
+   
+Equation 2.1 
+The equation shows 𝑐1, 𝑐2, … , 𝑐𝑚 are constant values; 𝑓1, 𝑓2, … , 𝑓𝑚 
+represent different features or predictor variables, and 𝑍 is a normalization constant 
+that ensures the sum of the probabilities 𝑃 over all grid cells equals 1. 
+MaxEnt is mostly used in studies about species distribution. In one study 
+where it was compared with the Genetic Algorithm for Rule Set Production (GARP), 
+a computer software that employs a genetic algorithm approach to generate 
+ecological niche models for various species, the results showed that both 
+algorithms had optimistic predictions, with GARP performing better with more 
+occurrence points and MaxEnt being more flexible in handling non-climatic 
+parameters. However, GARP's accuracy decreased when human-related 
+parameters were included, while MaxEnt improved [11]. 
+2.3 Important Variables to Consider in Training Species Distribution Models 
+ 
+LifeCLEF, a virtual research lab organizing machine learning challenges on 
+biodiversity-related topics, launched their GeoLifeCLEF 2023 challenge. It aimed 
+to predict species composition at high spatial resolution using deep learning 
+models and remote sensing data. The predictors are diverse parameters like 
+climatic time series, multi-spectral time series, environmental rasters, and satellite 
+imagery collected from various sources [14]. 
+Studies have shown that incorporating the temporal dimension significantly 
+enhances model predictive performance, particularly for species with limited 
+occurrence data and regions with high biodiversity [10]. This underscores the 
+importance of accounting for seasonal variations in environmental and vegetation 
+conditions when modeling species distributions. For instance, the habitat suitability 
+assessment of Smooth Narra considered key environmental factors such as annual 
+mean temperature, mean temperature of the warmest quarter, annual precipitation, 
+precipitation of the driest quarter, slope, aspect, and soil order [15]. 
+
+
+===== PAGE 23 =====
+12 
+ 
+ 
+ 
+Figure 2.2 GeoLifeCLEF’s Table of Data Used, Including the Sources 
+Similarly, research on habitat suitability for three Rafflesia species (R. 
+lagascae, R. lobata, and R. speciosa) and their Tetrastigma host species examined 
+current climate conditions alongside two future climate change scenarios in the 
+Philippines. While suitable environmental conditions were identified for 
+Tetrastigma across many regions, the available habitat for the three Rafflesia 
+species was significantly more restricted [12]. This suggests that their island 
+endemicity may be influenced by limited inter-island dispersal capabilities and 
+
+
+===== PAGE 24 =====
+13 
+ 
+ 
+specific environmental requirements. These factors should be carefully considered 
+in species distribution analyses to ensure accurate predictions. 
+ 
+2.4 Data Gathering and Preparation Procedure for Species Distribution 
+Models 
+ 
+There are various sources for raster data. Climate data can be obtained 
+from the WorldClim and Chelsa database. Soil data can be acquired from the 
+Digital Soil Map of the World, and slope and aspect variables can generated from 
+the ASTER-GDEM or other STRM and DEM databases [16].  
+ 
+Species distribution data can be sourced from published literature. In a 
+study on the habitat suitability of D. hemisphaericum, researchers compiled 
+occurrence records from existing studies in the Philippines. They selected records 
+that confirmed the species' presence and provided valid geographic coordinates, 
+ultimately using 46 occurrence points for their analysis [17]. Similarly, another 
+study assessing the impact of climate change on the geographic distribution and 
+habitat suitability of 14 threatened forest tree species in the Philippines utilized 
+georeferenced data from a previous study that documented endangered tree 
+species in the country [10]. 
+It is important to note that the data gathered by many researchers were raw 
+and non-uniformed. This caused the need to process the data for the models. In 
+one study, the data were rasterized and resampled. In rasterization, they converted 
+the spatial data to raster layers that prepare it for analysis by increasing the 
+uniformity and consistency of scale. Meanwhile, resampling is the process of 
+interpolating pixel values and modifying raster datasets. It is utilized when the 
+inputs don't line up, the pixel size changes or the data is moved [11]. 
+Addressing multicollinearity among predictor variables is also crucial to 
+ensure the reliability and interpretability of model outputs. Using Pearson’s 
+correlation matrix and calculating the variance inflation factor (VIF), the 
+multicollinearity of each predictor variable can be assessed. Those variables with 
+
+
+===== PAGE 25 =====
+14 
+ 
+ 
+greater than 10 VIF were excluded to avoid analysis errors, ensuring that only the 
+most informative and independent variables were retained for model training [18]. 
+2.5 Generation of Pseudo-Absences 
+The generation of pseudo-absences is a crucial step in building many 
+Species Distribution Models (SDMs) because true absence data is often lacking. 
+Traditional methods, such as random selection across the study area or using 
+exclusion buffers around presence points, are widely applied but can introduce 
+biases [19]. Random sampling, in particular, risks selecting locations 
+environmentally suitable for the species, leading to underestimates of its 
+fundamental niche and potential distribution [20]. 
+Recognizing the limitations of purely geographical methods, researchers 
+have increasingly adopted ecologically informed approaches to generate more 
+biologically relevant pseudo-absences. Strategies include using surface range 
+envelope (SRE) methods, various forms of distance-based exclusion, and the 
+target group selection approach, which leverages absence data from ecologically 
+similar species. More advanced techniques, like three-step with k-means selection, 
+combine environmental profiling with spatial restrictions based on model 
+performance and distance to presences. Recent advancements have also focused 
+on generating pseudo-absences directly in ecological space, using the 
+environmental predictors themselves to define suitable and unsuitable conditions, 
+offering a more direct way to address environmental biases [20]. 
+The number and location of pseudo-absences also significantly impact 
+SDM outcomes, and optimal strategies can vary depending on the modeling 
+technique employed. For instance, regression methods might benefit from a large 
+number of pseudo-absences, while classification methods may perform better with 
+a number closer to the number of presences. The spatial extent from which 
+pseudo-absences are drawn also requires careful consideration to avoid 
+introducing noise or biasing model evaluation. Ultimately, the method of pseudo-
+absence generation strongly influences model performance, calibration, and the 
+resulting suitability maps, highlighting the need for researchers to carefully select 
+
+
+===== PAGE 26 =====
+15 
+ 
+ 
+a strategy that aligns with their data, modeling objectives, and understanding of the 
+species' ecology [21]. 
+ 
+
+
+===== PAGE 27 =====
+16 
+ 
+ 
+CHAPTER 3 
+METHODOLOGY 
+3.1 Research Design 
+ 
+This study adopts a quantitative research design combined with spatial 
+modeling techniques. The researcher collected environmental and distribution 
+spatial data to feed to the model and produce potential distribution and habitat 
+suitability maps for dipterocarp species. 
+3.2 Research Locale 
+ 
+The study is focused on the Talomo-Lipadas Watershed at Talomo, Davao 
+City, Philippines. The Watershed is at risk of biodiversity loss and water quality and 
+availability decline. 
+3.3 Research Procedure 
+ 
+This section delineates the sequential procedure detailing how the study 
+was carried out and implemented. The environment used for this study was Google 
+Colab combined with the usage of Google Earth Engine’s API. 
+3.3.1 Gathering of Data 
+ 
+The researcher collected data from various sources, such as Earth Engine 
+Data Catalog’s datasets, Global Biodiversity Information Facility (GBIF), and DENR 
+data.  
+3.3.2 Data Preparation 
+The non-uniformity and rawness of the data presented the need for 
+rasterization and resampling [11]. This includes processing of presence and 
+environmental data, and producing pseudo-absence data. This process, combined 
+with data gathering, took the most time. 
+
+
+===== PAGE 28 =====
+17 
+ 
+ 
+3.4 Machine Learning Model 
+This section discusses the machine learning model and training approach 
+adopted by the researcher in the study. 
+3.4.1 Random Forest 
+Random Forest is an ensemble learning algorithm. By averaging 
+predictions from multiple decision trees, this model achieves more stable and 
+generalizable results than a single decision tree, making it particularly suitable for 
+species distribution modeling, where environmental predictors often exhibit 
+complex, nonlinear relationships with species presence [22]. 
+The researcher employed an ensemble approach to enhance robustness 
+and accuracy, training the model multiple times on varying train-test splits for each 
+iteration. Each training iteration generated a probability distribution and a habitat 
+suitability map for dipterocarp species. Mean probability values across all iterations 
+in probability mode were calculated, providing an averaged suitability score for 
+each location. Additionally, the researcher determined the mode of classification 
+results to identify the most frequently predicted suitability class, thus offering a 
+consensus classification. 
+3.5 Evaluation 
+Two evaluation metrics were computed to assess model performance: the 
+Area Under the Receiver Operating Characteristic Curve (AUC-ROC) and the Area 
+Under the Precision-Recall Curve (AUC-PR). The researcher selected the AUC-
+ROC metric to measure the model’s ability to distinguish between the presence 
+and pseudo-absence locations, with values ranging from 0.5 (random prediction) 
+to 1.0 (perfect discrimination). Additionally, the AUC-PR metric was included by the 
+researcher to account for potential class imbalance, assessing how effectively the 
+model predicts actual species occurrences relative to false-positive predictions [9]. 
+In addition to model performance metrics, the researcher will evaluate the 
+resulting maps through a survey. The evaluation for will assess the clarity, 
+usefulness, and potential application of the generated maps. This will be done 
+
+
+===== PAGE 29 =====
+18 
+ 
+ 
+through an evaluation form consisting of 10 yes-or-no questions. The survey is 
+designed to gather feedback on the visual presentation, interpretability, and 
+practical value of the maps. The responses will provide qualitative insights to 
+complement the quantitative evaluation, helping determine the overall 
+effectiveness and accuracy of the outputs. 
+ 
+
+
+===== PAGE 30 =====
+19 
+ 
+ 
+CHAPTER 4 
+RESULTS AND DISCUSSIONS 
+Earth Engine datasets include Worldclim BIO Variables V1 for annual 
+precipitation (bio12), annual mean temperature (bio01), and minimum (bio06) and 
+maximum temperature (bio05), NASA SRTM Digital Elevation 30m for elevation, 
+aspect, and slope, Global Forest Cover Change (GFCC) for annual tree cover 
+change (tcc), and SoilGrids for soil information such as pHH2O, clay content, and 
+coarse fragments (cfvo) at 5-15cm depth [23][24][25]. 
+GBIF provides an API that gives access to their massive dataset. The API 
+was used to collect the presence data of the selected dipterocarp species. The 
+species selected were those with at least 50 presence data points. The data 
+gathered from DENR were shapefiles of Region XI’s watersheds and reforestation 
+efforts. Even though most features of the reforestation shapefiles generalize the 
+species into a common name for different dipterocarp species in the Philippines 
+“Lauan,” these shapefiles were used to approximate the presence data of 
+dipterocarp species. 
+The researcher utilized Google Earth Engine’s API within Google Colab to 
+handle large-scale geospatial datasets efficiently. The presence data collected 
+were grouped into three categories: Individual species data from GBIF, Compiled 
+species data from GBIF, and Compiled species data from DENR 
+Presence data were imported into GEE. Since the lowest resolution for 
+gathered environmental raster data was at a 1 km² resolution, the researcher 
+resampled the presence data to match this scale by dividing the map into 1 km 
+grids and retaining only one record per grid cell. This procedure, supplemented by 
+GEE’s distinct() function, simultaneously removed duplicate occurrences and 
+avoided bias caused by overrepresentation 
+Environmental predictor variables were loaded as GEE Images. To address 
+potential redundancy among predictors, the researcher sampled these variables at 
+5000 random points to compute their variance inflation factor (VIF). A Spearman 
+correlation heatmap was generated through a python library called pandas. Using 
+
+
+===== PAGE 31 =====
+20 
+ 
+ 
+the dataframe correlation method, the researcher was able to examine inter-
+variable relationships. 
+ 
+Figure 4.1 Spearman Correlation Heatmap of the Variables 
+ 
+Figure 4.1 visualizes the correlation between the variables. Values closer 
+to the extreme ends suggest that those two variables move either directly or 
+inversely proportional. 
+VIF is then computed for each variable through python’s method in the 
+statsmodels library. The variable with the highest VIF excluded from subsequent 
+analyses to improve model reliability. This step was done iteratively until all 
+variables left have a VIF less than 10. The variables retained after filtering were 
+elevation, aspect, slope, tcc, cfvo, and bio12.  
+
+
+===== PAGE 32 =====
+21 
+ 
+ 
+ 
+Figure 4.2 Map of bio12 (top left), bio01 (top right), bio05 (bottom left), 
+and bio06 (bottom right) 
+Figure 4.2 visualizes the bio variables, clearly demonstrating a high 
+correlation between the bio variables. Nonetheless, the researcher also tested 
+model performance without VIF filtering for comparative purposes. 
+Training data were prepared by extracting environmental predictor values 
+at presence locations and generating pseudo-absence points. Due to the absence 
+of true species absence data, the researcher generated pseudo-absences 
+randomly throughout the study area using k-means clustering, ensuring these 
+points did not overlap with known presences.  
+
+
+===== PAGE 33 =====
+22 
+ 
+ 
+ 
+Figure 4.3 Sample Pseudo-absence Layer (Black Areas) Computed from DENR 
+Data. 
+The pseudo absence points were generated by first using k-means 
+clustering on environmental data sampled from the occurrence locations to 
+distinguish between areas that are similar and dissimilar to the presence points. 
+The cluster most dissimilar to clusters associate with presence data were used to 
+create a mask layer. Additionally, a "presence mask" layer was generated to 
+exclude areas where the species has been recorded. The intersection of these 
+masks with the defined area of interest produces a spatial domain that represents 
+likely absence locations as shown in Figure 4.3. Within this domain, the code 
+randomly samples points to match the number of presence points, ensuring that 
+the pseudo absence dataset is balanced for model training. This process helps 
+create a contrast between environmental conditions of known occurrences and 
+those assumed to be unoccupied. 
+The researcher trained the Random Forest model using GEE’s classifier, 
+tuning hyperparameters based on cross-validation results to optimize predictive 
+performance. The model training was conducted in probability mode and binary 
+classification mode. Probability mode was used to generate habitat suitability 
+maps, providing a continuous scale of species occurrence likelihood. Meanwhile, 
+
+
+===== PAGE 34 =====
+23 
+ 
+ 
+the binary classification mode was employed to create potential distribution maps, 
+clearly separating suitable and unsuitable areas for reforestation planning. 
+The trained model produced habitat suitability and potential distribution 
+maps within the Talomo-Lipadas watershed. Habitat suitability maps (HSMs) 
+represent the predicted likelihood of dipterocarp species thriving in various 
+locations within the study area. The HSMs use a five-color gradient representing 
+the range of probability of a species to occur or survive in an area. On the other 
+hand, potential distribution maps (PDMs) classify areas into binary categories 
+based on the ensemble model’s predictions, with green indicating suitable habitats 
+and white representing unsuitable areas. 
+ 
+Figure 4.4 Apitong HSM 
+ 
+Habitat suitability of Apitong generally decreases at specific elevation 
+thresholds of 200m, 400m, 650m, and above 1000m, indicating that Dipterocarpus 
+grandiflorus prefers lowland environments and becomes less suitable at higher 
+elevations. Additionally, high-slope areas show lower suitability, as evidenced by 
+the streak-like patterns in Figure 4.4, suggesting that steep terrain is less favorable 
+for the species. The influence of aspect is also visible, with spotted patterns 
+
+
+===== PAGE 35 =====
+24 
+ 
+ 
+appearing across the map, indicating variations in habitat suitability based on slope 
+orientation. 
+ 
+Figure 4.5 Apitong PDM 
+The suitable regions for Apitong predominantly extend up to approximately 
+700 meters in elevation, aligning with the species’ known biophysical limits [26]. 
+Beyond this threshold, suitability decreases, likely due to less favorable growing 
+conditions such as lower temperatures, reduced soil moisture, or steeper slopes. 
+However, as seen in Figure 4.5, some higher-altitude areas still exhibit potential 
+distribution, suggesting the model may have picked up on other environmental 
+factors, such as tree canopy cover, aspect, or soil conditions to compensate for 
+elevation constraints. This model had an AUC-ROC score of 0.80 and an AUC-PR 
+score of 0.70. 
+
+
+===== PAGE 36 =====
+25 
+ 
+ 
+ 
+Figure 4.6 Guijo HSM 
+ 
+Figure 4.6 shows that the suitability distribution of Giojo reveals two 
+dominant zones, with a clear distinction based on elevation. Areas below 650 
+meters exhibit higher probabilities of occurrence, while suitability gradually 
+decreases at elevations beyond this threshold. This pattern aligns well with the 
+known biophysical limits of Shorea guiso, which is typically found in elevations up 
+to 700 meters [27]. There are also signs of other variables, like aspect and slope, 
+affecting the prediction as seen on the minimal purple and bright yellow areas. 
+
+
+===== PAGE 37 =====
+26 
+ 
+ 
+ 
+Figure 4.7 Guijo PDM 
+ 
+. It is evident in Figure 4.7 that the distribution of Guijo closely resembles 
+the habitat suitability map (HSM), indicating strong alignment between the 
+probability-based predictions and the final classification. Notably, the white streaks 
+penetrating the green areas correspond to regions with steep slopes, which 
+negatively impact habitat suitability. These steep areas likely create harsher 
+growing conditions due to increased soil erosion, water runoff, and reduced 
+moisture retention, making them less favorable for Shorea guiso. This model had 
+an AUC-ROC score of 0.87 and an AUC-PR score of 0.79. 
+
+
+===== PAGE 38 =====
+27 
+ 
+ 
+ 
+Figure 4.8 Lauan-puti HSM 
+The model predicts higher suitability for Lauan-puti in areas below 600 
+meters. This model also appears to place significant weight on the interaction 
+between slope, elevation, and aspect in determining habitat suitability visible in the 
+spots and vertical stripes in Figure 4.8. At elevations below 600 meters, regions 
+with gentle slopes exhibit higher probability values, indicating that Lauan-puti 
+prefers relatively flat terrain at lower altitudes. However, at higher elevations, 
+suitability decreases more in areas where the slope aspect falls within 180° to 360° 
+(west-facing slopes). This suggests that slopes oriented in this direction may create 
+less favorable microclimatic conditions, possibly due to differences in sunlight 
+exposure, soil moisture retention, or wind exposure. 
+
+
+===== PAGE 39 =====
+28 
+ 
+ 
+ 
+Figure 4.9 Lauan-puti PDM 
+The classification reveals that areas below 400 meters are consistently 
+suitable for Lauan-puti, although suitability extends up to 600 meters, it is not 
+uniform as evident in the gradient-like pattern in the middle of Figure 4.9. 
+Despite the species' reported upper elevation limit of 985 meters according 
+to the IUCN, other sources suggest a more conservative 700-meter threshold, 
+which aligns more closely with this model's predictions [28][29]. However, elevation 
+alone is not the sole determinant of suitability of this species. The interaction 
+between slope and aspect plays a crucial role, causing some areas within the 400–
+600 meter range to be classified as unsuitable despite being within an acceptable 
+elevation range. This model had an AUC-ROC score of 0.85 and an AUC-PR score 
+of 0.76. 
+
+
+===== PAGE 40 =====
+29 
+ 
+ 
+ 
+Figure 4.10 Philippine Mahogany HSM 
+Philippine Mahogany exhibits the lowest elevation threshold among the 
+trained models, with habitat suitability significantly declining above 300 meters. The 
+probability gradient shown in Figure 4.10 reveals that lower-elevation areas are 
+most suitable, while suitability rapidly decreases beyond this threshold. It does 
+show a large region of middle probability from elevations of 300 to 1200 meters. 
+This suggests that the Philippine Mahogany is more restricted to lowland forests, 
+making it highly sensitive to elevation changes. 
+
+
+===== PAGE 41 =====
+30 
+ 
+ 
+ 
+Figure 4.11 Philippine Mahogany PDM 
+Around 300 to 500 meters, habitat suitability declines for the Philippine 
+Mahogany, with several areas already classified as not suitable. While some 
+locations above this limit still show suitability as seen in the isolated green spots in 
+Figure 4.11, these are likely influenced by other environmental factors such as 
+slope and aspect that may offset elevation constraints. This model had an AUC-
+ROC score of 0.86 and an AUC-PR score of 0.80. 
+
+
+===== PAGE 42 =====
+31 
+ 
+ 
+ 
+Figure 4.12 Tanguile HSM 
+The model trained on data for Tanguile reveals two dominant zones as 
+shown in Figure 4.12, separated at approximately 450 meters in elevation. Areas 
+below 450 meters exhibit higher probabilities of occurrence for Tanguile, while 
+suitability declines beyond this threshold. In addition to elevation, aspect plays a 
+crucial role in determining suitability, as west-facing slopes show lower probability 
+values compared to other orientations. 
+
+
+===== PAGE 43 =====
+32 
+ 
+ 
+ 
+Figure 4.13 Tanguile PDM 
+Notably, comparing Figures 4.12 and 4.13, this model exhibits the closest 
+alignment between HSM and PDM, with both maps showing a clear elevation-
+based division at approximately 450 meters. 
+Unlike other species, where potential distribution often extends beyond the 
+main visible threshold set by the HSM, Tanguile exhibits a strong elevation 
+limitation, with areas above 450 meters consistently classified as unsuitable. This 
+suggests that elevation is the primary determinant of habitat suitability in this 
+model, with aspect and slope playing secondary roles. The close correlation 
+between the HSM and PDM indicates a stable and well-defined environmental 
+preference for Tanguile, reinforcing the importance of targeting lowland areas 
+below 450 meters for effective reforestation efforts. This model had an AUC-ROC 
+score of 0.85 and an AUC-PR score of 0.70. 
+
+
+===== PAGE 44 =====
+33 
+ 
+ 
+ 
+Figure 4.14 Compiled Online Occurrence Data HSM 
+The model trained on compiled data of all selected species exhibits 
+consistently high probability values seen in Figure 4.14, with over 80% probability 
+extending up to 600 meters and only dropping below 50% at around 1300 meters. 
+This suggests a broader habitat suitability range compared to individual species 
+models. 
+Unlike the individual species, this model has an opposite response to 
+aspect. In this map, west-facing slopes show higher probabilities, whereas 
+individual species models typically favored east-facing slopes. This discrepancy 
+may stem from inconsistencies or inaccuracies in the compiled dataset, as it 
+merges multiple species with different ecological requirements into a single model. 
+As a result, finer species-specific variations in habitat preference may be lost. 
+Alternatively, this pattern could indicate an underlying environmental factor, such 
+as sunlight exposure, influencing the predicted distribution. The generalized nature 
+of this dataset highlights the limitations of using compiled species data for precise 
+habitat predictions. 
+
+
+===== PAGE 45 =====
+34 
+ 
+ 
+ 
+Figure 4.15 Compiled Online Occurrence Data PDM 
+This model predicts suitable areas extending up to 1200 meters, 
+significantly higher than the thresholds observed in individual species models. 
+However, some areas within 1000 to 1200 meters are classified as unsuitable, 
+likely due to steep slopes and unfavorable aspect orientations. 
+Interestingly, this model identifies patterns not observed in individual 
+species models as seen on the lower right side of Figure 4.15. Notably, some 
+suitable areas correspond to regions with 70–90 g/kg coarse fragment content, 
+suggesting a potential relationship between soil composition and habitat 
+preference. Additionally, it predicts suitability in areas with less than 10% tree 
+canopy cover, even at elevations exceeding 2500 meters, which is far beyond the 
+known biophysical limits of any of the five studied dipterocarp species. These 
+inconsistencies may indicate data artifacts, overgeneralization from combining 
+multiple species, or limitations in the compiled dataset, reinforcing the idea that 
+species-specific models provide more ecologically reliable predictions than 
+aggregated species data [13]. This model had an AUC-ROC score of 0.82 and an 
+AUC-PR score of 0.73. 
+
+
+===== PAGE 46 =====
+35 
+ 
+ 
+ 
+Figure 4.16 DENR Data (Lauan) Mindanao Only Trained HSM 
+The model trained on DENR data on Mindanao only environment exhibits 
+complex patterns as evident in Figure 4.16. Elevation remains a significant 
+determinant, suitability gradually decreases at 350m, 800m, and 1000m, indicating 
+the species' preference for mid-to-lowland environments. Moreover, coarse 
+fragments content of more than 90 g/kg have less probabilities. The model also 
+reflects a similar aspect-related trend observed in the compiled online data, where 
+east-facing slopes exhibit lower probabilities. These findings highlight the intricate 
+interplay of multiple environmental factors in determining dipterocarp habitat 
+suitability, influenced by the specific ecological characteristics of Mindanao. 
+
+
+===== PAGE 47 =====
+36 
+ 
+ 
+ 
+Figure 4.17 DENR Data (Lauan) Mindanao Only Trained PDM 
+ 
+In Figure 4.17, areas suitable for Lauan extend up to approximately 1200 
+meters. In those within the elevation of 1000 to 1200 meters, areas with coarse 
+fragments content exceeding 90 g/kg are labeled as unsuitable, suggesting that 
+soil composition plays a key role in habitat suitability. Also, at elevations above 
+1200 meters, some areas remain suitable, particularly those with moderate tree 
+canopy coverage (40-60%). This indicates that tree cover compensates for the less 
+favorable high-altitude conditions, potentially by providing shade and preserving 
+soil moisture. This model had an AUC-ROC score of 0.79 and an AUC-PR score 
+of 0.65. 
+
+
+===== PAGE 48 =====
+37 
+ 
+ 
+ 
+Figure 4.18 DENR Data (Lauan) PH Trained HSM 
+ 
+The researcher also trained the model using the entire Philippines as the 
+background environmental data as comparison for the Mindanao-only trained 
+model. In this model, there is still a similar elevation-based effect, with distinct 
+elevation thresholds where probability declines. 
+Compared to the Mindanao-only trained model, coarse fragment volume 
+appears to be more lenient in this model, as only areas with more than 100 g/kg 
+Cfvo are assigned lower probabilities, suggesting that soil composition is less 
+restrictive at lower concentrations. Unlike the Mindanao-trained model, tree canopy 
+coverage does not significantly influence predictions, indicating that forest cover 
+may play a less dominant role when the model is trained on a nationwide dataset. 
+Instead, aspect emerges as a more prominent factor, with clear directional patterns 
+influencing habitat suitability. This shift in environmental weight suggests that 
+training data extent affects which variables dominate species distribution 
+predictions, emphasizing the need for localized models to capture more region-
+specific habitat preferences. 
+
+
+===== PAGE 49 =====
+38 
+ 
+ 
+ 
+Figure 4.19 DENR Data (Lauan) PH Trained PDM 
+The resulting distribution pattern is largely consistent with the Mindanao-
+only trained model, indicating that the species’ suitability thresholds remain 
+relatively stable regardless of training extent. 
+The main difference in this model is the presence of a few additional suitable areas 
+at higher elevations, particularly in locations with coarse fragment volumes of at 
+most 90 g/kg. This suggests that the nationwide training data allow for slightly more 
+tolerance in high-altitude regions, possibly due to the inclusion of broader 
+environmental conditions across the Philippines. However, the overall distribution 
+remains nearly identical, reinforcing the idea that while national-scale training 
+provides a generalized model, regional models may still be more precise for local 
+species habitat predictions. This model had an AUC-ROC score of 0.82 and an 
+AUC-PR score of 0.77. 
+
+
+===== PAGE 50 =====
+39 
+ 
+ 
+ 
+Figure 4.20 Habitat Suitability Map of Pentacme contorta Accompanied By 
+Environmental Variable Maps 
+Models trained on online-collected data showed a clear dependence on 
+elevation as shown example in Figure 4.20, aligning closely with their known 
+preference for lowland forest environments. Areas at lower elevations consistently 
+demonstrated higher probabilities of occurrence, while suitability decreased 
+sharply with rising elevation. Additionally, the terrain’s aspect played a notable role 
+in influencing species distribution patterns. Slopes facing certain cardinal positions 
+exhibited high suitability scores, likely due to factors such as optimal sunlight 
+exposure [30].  
+
+
+===== PAGE 51 =====
+40 
+ 
+ 
+ 
+Figure 4.21 DENR Data Trained on Mindanao Variables Accompanied by 
+Environmental Variable Maps 
+In comparison, the DENR dataset showed slightly different patterns as 
+shown in Figure 4.21 than the other datasets. Instead, habitat suitability is affected 
+by tcc, cfvo and aspect. This suggests a more intricate relationship among these 
+environmental factors. This contrasts with the online-collected data, which 
+predominantly highlighted elevation as a primary determinant. 
+The generated potential distribution maps effectively complement the 
+habitat suitability maps by clearly defining suitable and unsuitable areas based on 
+ecological factors used in training. The accuracy of these maps was assessed 
+using mean AUC metrics across multiple iterations, resulting in a mean AUC-ROC 
+of 0.84 and a mean AUC-PR of 0.74 for all models, reflecting a robust and reliable 
+predictive capability of the models.  
+When comparing models trained with and without Variance Inflation Factor 
+(VIF) filtering, it was observed that the absence of filtering introduced instability in 
+model performance. In some instances, models trained without removing variables 
+exhibiting high VIF scores (>10) displayed higher AUC metrics; however, this 
+improvement was inconsistent and sometimes the metrics were worse. This 
+instability can be attributed to high multicollinearity between variables. Thus, 
+despite occasionally higher metrics, it is advisable to apply VIF filtering to ensure 
+stability and enhance the overall robustness of species distribution models. 
+
+
+===== PAGE 52 =====
+41 
+ 
+ 
+ 
+Table 4.1 Comparison of Habitat Suitability on Selected Points 
+ 
+Coordinates 
+(lat,lon) 
+Apitong (%/100) 
+Lauan-puti (%/100) 
+Guijo (%/100) 
+Philippine Mahogany (%/100) 
+Tanguile (%/100) 
+Elev (m) 
+Aspect (°) 
+Tcc (%) 
+Cfvo (g/kg) 
+Bio12 (mm) 
+1 
+7.0797163, 
+125.29976 
+0.41 0.40 0.42 0.34 0.40 1596 
+7 
+70 118 2711 
+2 
+7.0450761, 
+125.31073 
+0.36 0.40 0.43 0.29 0.40 2319 303 73 164 3021 
+3 
+7.0633862, 
+125.29428 
+0.38 0.40 0.40 0.35 0.40 1761 331 73 108 2760 
+4 
+7.0816957, 
+125.31971 
+0.47 0.43 0.48 0.43 0.47 1426 
+11 
+67 115 2621 
+5 
+7.1351353, 
+125.38453 
+0.64 0.54 0.47 0.51 0.43 
+660 
+135 
+6 
+61 
+2275 
+6 
+7.1054474, 
+125.462826 
+0.81 0.86 0.79 0.59 0.77 
+262 
+90 
+42 
+65 
+2102 
+7 
+7.1776847, 
+125.459335 
+0.84 0.85 0.77 0.67 0.72 
+178 
+270 23 
+56 
+2096 
+8 
+7.1687793, 
+125.491248 
+0.83 0.88 0.82 0.65 0.82 
+246 
+270 55 
+51 
+2118 
+9 
+7.09159243, 
+125.3506311 
+0.56 0.45 0.45 0.49 0.42 1129 
+67 
+29 
+67 
+2446 
+10 
+7.08961311, 
+125.530143 
+0.84 0.86 0.80 0.72 0.77 
+96 
+90 
+45 
+92 
+1961 
+ 
+Table 4.1 presents data on various environmental parameters and habitat 
+suitability scores for selected dipterocarp species at specific geographic locations. 
+The Coordinates (Latitude, Longitude) column specifies the geographic location 
+where habitat suitability is assessed. These locations can be visualized as seen in 
+Figure 4.22. 
+
+
+===== PAGE 53 =====
+42 
+ 
+ 
+ 
+Figure 4.22 Distribution of the Selected Sample Points 
+ 
+The numbers on the map correspond to the row number of that point found 
+in Table 4.1. Each tree species has a corresponding suitability score (ranging from 
+0 to 1) that indicates how well it can thrive in that location. Higher scores indicate 
+better suitability, helping to determine the best species for planting in each area. 
+Environmental factors are also included in the table to understand their 
+influence on species suitability. Elevation (m) indicates the height above sea level, 
+which is a crucial factor in tree growth. Aspect (°) refers to the direction a slope 
+faces where 0° indicates the north position, 90° east, 270° west, and 180° 
+indicating the south position, affecting sunlight exposure and microclimate 
+conditions. Tree Canopy Cover (TCC %) represents the percentage of forest cover, 
+which can impact soil moisture retention and seedling growth. Coarse Fragment 
+Volume (Cfvo g/kg) measures the amount of rock and gravel in the soil, influencing 
+soil structure and water retention. Bio12 (mm) represents the annual precipitation 
+in millimeters, which determines water availability for tree growth. 
+Generally, the species has markedly higher suitability scores consistently 
+observed at lower elevations (below approximately 500 meters). Habitat suitability 
+declined noticeably at higher elevations, emphasizing elevation as a critical 
+determinant of dipterocarp distribution. Aspect appeared to influence suitability 
+
+
+===== PAGE 54 =====
+43 
+ 
+ 
+differently depending on elevation; east-facing slopes at lower elevations showed 
+relatively high suitability, while higher elevations with various aspects consistently 
+indicated lower probabilities. This table also determines which species has the 
+highest suitability score at a given point, making it the best candidate for planting 
+in that specific area. By analyzing these suitability values alongside environmental 
+factors, decision-makers can identify the most favorable species for reforestation 
+efforts based on site-specific conditions. 
+An evaluation form was designed and verified to assess the clarity, 
+usefulness, and applicability of the habitat suitability and potential distribution maps 
+generated in the study.  
+
+
+===== PAGE 55 =====
+44 
+ 
+ 
+Table 4.2 Resulting Maps Evaluation Form for DENR 
+ 
+ 
+As shown in Table 4.2, all four respondents unanimously answered “Yes” 
+to all ten questions, indicating strong agreement with the effectiveness of the visual 
+outputs. The maps were found to clearly present the likelihood of species 
+occurrence (HSM) and binary classifications of suitability (PDM). Respondents also 
+recognized the influence of key environmental variables—such as elevation—on 
+the patterns shown in the maps and found the legends and visual elements easy 
+to interpret. 
+In terms of practical value, the individual species maps were seen as helpful 
+in identifying the most suitable species to plant in specific areas, supporting 
+
+
+===== PAGE 56 =====
+45 
+ 
+ 
+species-specific reforestation planning. All respondents agreed that the maps 
+could aid both government and non-government organizations in minimizing failed 
+reforestation efforts and reducing associated costs. Moreover, there was 
+unanimous support for recommending these tools to others working in similar 
+ecological settings, as well as for integrating species distribution modeling into 
+institutional planning frameworks such as those used by DENR or NGOs in the 
+Davao Region. 
+To ensure accessibility and ease of understanding for a wider audience, 
+the researcher also developed a simplified version of the evaluation form targeted 
+toward professionals and students. This version retained the core objectives of the 
+original survey but used more straightforward language to assess the 
+interpretability and usefulness of the habitat suitability and potential distribution 
+maps.  
+
+
+===== PAGE 57 =====
+46 
+ 
+ 
+Table 4.3 Resulting Maps Evaluation Form for Professionals and Students 
+ 
+ 
+As shown in Table 4.3, the responses from seven participants generally 
+reflected positive feedback. While a few respondents answered negatively to items 
+related to map difficulty and individual species interpretation, the overall results still 
+indicate that the maps were found to be understandable and useful. 
+Most participants agreed that the habitat suitability and potential distribution 
+maps clearly showed species presence and suitable areas, and that environmental 
+variables such as elevation were visibly influencing the patterns. There was also 
+strong agreement on the potential of these maps to help identify the best tree 
+species to plant in specific areas and to support government and NGO 
+reforestation planning in Davao. Although a couple of responses indicated difficulty 
+
+
+===== PAGE 58 =====
+47 
+ 
+ 
+in understanding some parts of the maps, the feedback suggests that with slight 
+improvements in clarity and presentation, the maps could be even more effective 
+for use by diverse audiences involved in reforestation initiatives. 
+ 
+ 
+ 
+
+
+===== PAGE 59 =====
+48 
+ 
+ 
+CHAPTER 5 
+CONCLUSION AND RECOMMENDATIONS 
+5.1. Utility and Limitations as a Reforestation Guide 
+This study serves as a practical guide for reforestation efforts by identifying 
+areas potentially suitable for planting dipterocarp species based on environmental 
+conditions such as elevation, aspect, and tree canopy cover. The habitat suitability 
+maps offer valuable insights for targeted reforestation planning, ensuring resources 
+and efforts are directed towards areas most likely to support dipterocarp growth 
+and survival.  
+However, a limitation of this study is the lack of species absence data, 
+prompting the researcher to use pseudo-absence data for modeling. The reliance 
+on pseudo-absence introduces inherent uncertainties, potentially affecting the 
+accuracy and reliability of the habitat suitability predictions. Furthermore, these 
+maps should not be interpreted as definitive prescriptions for planting locations, as 
+these modeled outcomes have yet to undergo field validation [13]. Therefore, 
+ground-truthing through field surveys and ecological assessments is strongly 
+recommended to confirm and refine these modeling outcomes. 
+5.2. Role and Limitations of Compiled Online Data 
+The compiled online data was primarily employed to validate the 
+consistency of habitat patterns across various dipterocarp species distributions. 
+While this approach demonstrated general agreement in habitat preferences, it 
+introduced the significant limitation of aggregating multiple species into a single 
+suitability distribution. This practice reduces ecological specificity and overlooks 
+individual 
+species’ 
+distinct 
+habitat 
+requirements, 
+potentially 
+misleading 
+conservation and reforestation decisions. 
+5.3. Analysis and Application of DENR Data 
+The DENR dataset also exhibited patterns similar to other sources, even 
+with occurrences packed under the term “Lauan." This result further solidifies the 
+
+
+===== PAGE 60 =====
+49 
+ 
+ 
+integrity and accuracy of the trained models. However, the data were provided as 
+polygon geometries representing areas rather than precise occurrence points, 
+requiring the researcher to use polygon centroids as proxies for species presence, 
+thus introducing several assumptions and approximations. 
+Considering that the DENR dataset originated from prior reforestation 
+initiatives, these maps might hold significant value for informing future conservation 
+and reforestation planning. The patterns observed in the DENR dataset can 
+highlight areas with comparable environmental conditions to those previously 
+targeted by DENR. Hence, the generated suitability maps from DENR data should 
+be utilized as guidelines to prioritize and assess future potential reforestation sites, 
+leveraging lessons learned from past reforestation activities. 
+5.4. Application of Individual Species Maps for Reforestation Guidance 
+Individual species potential distribution maps represent critical tools for 
+guiding species-specific reforestation actions. By clearly delineating areas of high 
+suitability for each dipterocarp species individually, these maps enable precise, 
+targeted conservation decisions. Reforestation practitioners can leverage this 
+information to maximize survival rates, biodiversity, and ecological resilience in 
+targeted reforestation areas. 
+Additionally, habitat suitability maps for individual species facilitate 
+meaningful 
+comparisons 
+among 
+multiple 
+dipterocarp 
+species, 
+enabling 
+stakeholders to determine the optimal species for reforestation in particular areas. 
+This comparative analysis, based on quantified habitat suitability percentages, 
+enhances decision-making by identifying the species most likely to thrive in a given 
+environment. Consequently, this approach directly addresses the study's 
+objectives related to optimizing reforestation strategies and enhancing ecological 
+outcomes. 
+5.5 Limitations on Biophysical Limits Data Specific to each Species 
+The accuracy and ecological relevance of species distribution models rely 
+heavily on how well the chosen environmental variables align with the actual 
+biophysical limits of the target species. A more comprehensive dataset on the 
+
+
+===== PAGE 61 =====
+50 
+ 
+ 
+specific biophysical tolerances, such as elevation range, soil preferences, rainfall 
+thresholds, and canopy requirements of each dipterocarp species would help in 
+making more informed selections of predictor variables. Moreover, this information 
+could greatly improve the generation of pseudo-absence points, as it would allow 
+for the exclusion of areas clearly outside the species’ ecological niche. 
+Although there are several sources available online, many of these are not 
+consistent and sometimes contradict one another, making it difficult to define exact 
+tolerances for certain species. In some cases, key environmental limits are entirely 
+missing from existing literature. Consolidating and validating these ecological 
+parameters through field studies or expert consultation would greatly benefit future 
+modeling efforts by supporting more ecologically grounded and reliable 
+predictions.  
+ 
+
+
+===== PAGE 62 =====
+51 
+ 
+ 
+BIBLIOGRAPHY 
+[1] Pearce, Fred. Phantom Forests: Why Ambitious Tree Planting Projects Are 
+Failing, Yale Environment 360, (2022) 
+[2] DENR. Enhanced National Greening Program, GOVPH, (n.d.) 
+[3] Luna, Maria Paz G. Impact Assessment of the National Greening Program of 
+the DENR: Scoping or Process Evaluation Phase - Institutional Component, 
+PIDS Discussion Paper Series, No. 2016-29, Philippine Institute for 
+Development Studies (PIDS), Quezon City (2016) 
+[4] Esse, Carlos, et al. Effects of land use change on water availability and water 
+efficiency in the temperate basins of south-central Chile. J King Saud Univ 
+- Sci, 33, Article 101650, 10.1016/j.jksus.2021.101650, (2021) 
+[5] Ibañez J, G. Tampos, P. Maglinte, M. Reazonda, A. Villanueva,and A. Bañes. 
+Talomo-Lipadasand Panigan-Tamugan Watersheds: Resource and Socio-
+Economic Profile. Philippine Eagle Foundation, Interface Development 
+Interventions, Inc., and Foundation for the Philippine Environment. Davao 
+City, Philippines, p.110, (2012) 
+[6] Swab, Rebecca M. The role of demography, intra-species variation, and species 
+distribution models in species' projections under climate change. 
+Ecography 38: 221—230, doi: 10.1 1/eco .00585, (2015 ) 
+[7] Forster, Liz. Right Tree, Right Place: Using Science to Guide Reforestation, 
+National Forest Foundation, (n.d.) 
+[8] Ramos, Lawrence, et al. Developing a Georeferenced Database of Selected 
+Threatened Forest Tree Species in the Philippines, Philippine Journal of 
+Science 141 (2): 165-177, (2012) 
+[9] Nahm, F. S. (2022). Receiver operating characteristic curve: Overview and 
+practical use for clinicians. Korean Journal of Anesthesiology, 75(1), 25. 
+https://doi.org/10.4097/kja.21209 
+
+
+===== PAGE 63 =====
+52 
+ 
+ 
+[10] Garcia, K., Lasco, R., Ines, A., Lyon, B., & Pulhin, F. Predicting geographic 
+distribution and habitat suitability due to climate change of selected 
+threatened forest tree species in the Philippines. Applied Geography, 44, 
+12-22. https://doi.org/10.1016/j.apgeog.2013.07.005, (2013) 
+[11] C. Montenegro, L. A. Solitario, S. F. Manglar and D. Danica Guinto, "Niche 
+modeling of endangered philippine birds using GARP and MAXENT," 7th 
+International Conference on Cloud Computing, Data Science & 
+Engineering - Confluence, Noida, India, 2017, pp. 547-551, doi: 
+10.1109/CONFLUENCE.2017.7943211.(2017) 
+[12] A. Obico, J. J., C. Lapuz, R. S., Barcelona, J. F., & Pelser, P. B.What explains 
+the high island endemicity of Philippine Rafflesia? A species distribution 
+modeling analysis of three threatened parasitic plant species and their 
+hosts. 
+American 
+Journal 
+of 
+Botany, 
+111(1), 
+e16267. 
+https://doi.org/10.1002/ajb2.16267, (2023). 
+[13] Lee-Yaw, J. A., McCune, J. L., Pironon, S., & Sheth, S. N. Species distribution 
+models rarely predict the biology of real populations. Ecography, 2022(6), 
+e05877. https://doi.org/10.1111/ecog.05877, (2022).  
+[14] Botella, Christophe, et al. Overview of GeoLifeCLEF 2023: Species 
+Composition Prediction with High Spatial Resolution at Continental Scale 
+Using Remote Sensing. CLEF (2023) 
+[15] Paquit, Joseph, Maxent Modeling of the Habitat Distribution of the Critically 
+Endangered Pterocarpus indicus Willd. forma indicus In Mindanao, 
+Philippines. Journal of Biodiversity and Environmental Sciences (JBES), 
+Available at SSRN: https://ssrn.com/abstract=3574595, (2017) 
+[16] Estopinan J, Servajean M, Bonnet P, Munoz F and Joly A. Deep Species 
+Distribution Modeling From Sentinel-2 Image Time-Series: A Global Scale 
+Analysis on the Orchid Family. Front. Plant Sci. 13:839327. doi: 
+10.3389/fpls.2022.839327, (2022) 
+
+
+===== PAGE 64 =====
+53 
+ 
+ 
+[17] Deneu B, Joly A, Bonnet P, Servajean M and Munoz F. Very High Resolution 
+Species Distribution Modeling Based on Remote Sensing Imagery: How to 
+Capture Fine-Grained and Large-Scale Vegetation Ecology With 
+Convolutional Neural Networks? Front. Plant Sci. 13:839279. doi: 
+10.3389/fpls.2022.839279 (2022)  
+[18] Almadrones-Reyes, K., & Dagamac, N. Predicting local habitat suitability in 
+changing climate scenarios: Applying species distribution modeling for 
+Diderma hemisphaericum. CurrentResearch in Environmental & Applied 
+Mycology 8(5), 492–500, Doi 10.5943/cream/8/5/2, (2018) 
+[19] Joséphine Broussin, Maud Mouchet, Eric Goberville. Generating pseudo-
+absences in the ecological space improves the biological relevance of 
+response curves in species distribution models. Ecological Modelling. 
+Volume 
+498, 
+ISSN 
+0304-3800. 
+https://doi.org/10.1016/j.ecolmodel.2024.110865 (2024) 
+[20] Maialen Iturbide, Joaquín Bedia, Sixto Herrera, Oscar del Hierro, Miriam Pinto, 
+Jose Manuel Gutiérrez. A framework for species distribution modelling with 
+improved pseudo-absence generation. Ecological Modelling. Volume 312. 
+ISSN 0304-3800. https://doi.org/10.1016/j.ecolmodel.2015.05.018 2015) 
+[21] Barbet-Massin, M., Jiguet, F., Albert, C.H. and Thuiller, W. (2012), Selecting 
+pseudo-absences for species distribution models: how, where and how 
+many?. 
+Methods 
+in 
+Ecology 
+and 
+Evolution, 
+3: 
+327-338. 
+https://doi.org/10.1111/j.2041-210X.2011.00172.x (2012) 
+[22] Mushagalusa, C.A., Fandohan, A.B. & Glèlè Kakaï, R. Random forest and 
+spatial cross-validation performance in predicting species abundance 
+distributions. Environ Syst Res 13, 23. https://doi.org/10.1186/s40068-024-
+00352-9 (2024) 
+[23] Hijmans, R.J., S.E. Cameron, J.L. Parra, P.G. Jones and A. Jarvis, 2005. Very 
+High Resolution Interpolated Climate Surfaces for Global Land Areas. 
+International Journal of Climatology 25: 1965-1978. doi:10.1002/joc.1276. 
+
+
+===== PAGE 65 =====
+54 
+ 
+ 
+[24] Farr, T.G., Rosen, P.A., Caro, E., Crippen, R., Duren, R., Hensley, S., Kobrick, 
+M., Paller, M., Rodriguez, E., Roth, L., Seal, D., Shaffer, S., Shimada, J., 
+Umland, J., Werner, M., Oskin, M., Burbank, D., and Alsdorf, D.E., 2007, 
+The shuttle radar topography mission: Reviews of Geophysics, v. 45, no. 2, 
+RG2004, at https://doi.org/10.1029/2005RG000183. 
+[25] Sexton, J. O., Song, X.-P., Feng, M., Noojipady, P., Anand, A., Huang, C., 
+Kim, D.-H., Collins, K.M., Channan, S., DiMiceli, C., Townshend, J.R.G. 
+(2013). Global, 30-m resolution continuous fields of tree cover: Landsat-
+based rescaling of MODIS Vegetation Continuous Fields with lidar-based 
+estimates 
+of 
+error. 
+International 
+Journal 
+of 
+Digital 
+Earth, 
+130321031236007. doi:10.1080/17538947.2013.786146. 
+[26] Ly, V., Nanthavong, K., Pooma, R., Luu, H.T., Vu, V.D., Barstow, M., Nguyen, 
+H.N., Hoang, V.S., Khou, E. & Newman, M.F. 2017. Dipterocarpus 
+grandiflorus. The IUCN Red List of Threatened Species 2017: 
+e.T33012A2830533. 
+https://dx.doi.org/10.2305/IUCN.UK.2017-
+3.RLTS.T33012A2830533.en. Accessed on 19 March 2025. 
+[27] Khou, E., Luu, H.T., Pooma, R., Newman, M.F. & Barstow, M. 2017. Shorea 
+guiso. 
+The 
+IUCN 
+Red 
+List 
+of 
+Threatened 
+Species 
+2017: 
+e.T33114A2832842. 
+https://dx.doi.org/10.2305/IUCN.UK.2017-
+3.RLTS.T33114A2832842.en. Accessed on 19 March 2025. 
+[28] Energy Development Corporation (EDC) . 2020. Shorea contorta. The IUCN 
+Red 
+List 
+of 
+Threatened 
+Species 
+2020: 
+e.T33108A68073021. 
+https://dx.doi.org/10.2305/IUCN.UK.2020-
+1.RLTS.T33108A68073021.en. Accessed on 19 March 2025. 
+[29] Zurbito, C. et al. Species Distribution Model of Shorea contorta S. Vidal in the 
+Philippines Using Maximum Entropy. Philippine Journal of Science. 
+https://philjournalsci.dost.gov.ph/images/pdf/pjs_pdf/vol153_No6A_Dec20
+24/species_distribution_model_of_Shorea_contorta_vidal_in_the_Philippi
+nes_using_entropy_.pdf  
+
+
+===== PAGE 66 =====
+55 
+ 
+ 
+[30] Suzuki, T. & Jacalne, D. Response of Dipterocarp Seedling to Various Light 
+Conditions 
+under 
+Forest 
+Canopies. 
+https://www.ffpri.affrc.go.jp/pubs/bulletin/301/documents/336-2.pdf. (1986) 
+ 
+
+
+===== PAGE 67 =====
+56 
+ 
+ 
+APPENDIX A 
+Letter Sent to DENR in Request for Data 
+ 
+Figure A.1 Letter to DENR for Data Request 
+ 
+
+
+===== PAGE 68 =====
+57 
+ 
+ 
+APPENDIX B 
+DENR Data Feature Tables 
+Table B.1 First 25 Rows of DENR Data on Reforestation Sites 
+ 
+ 
+
+
+===== PAGE 69 =====
+58 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 70 =====
+59 
+ 
+ 
+APPENDIX C 
+DENR Data Shapefile Maps 
+ 
+Figure C.1 Sample of Agroforestry/Reforestation Locations Shapefile 
+ 
+Figure C.2 Sample of Watershed Shapefile 
+ 
+
+
+===== PAGE 71 =====
+60 
+ 
+ 
+APPENDIX D 
+Online Occurrence Data Feature Tables 
+Table D.1 First 19 Rows of Occurrence Data of Dipterocarpus grandiflorus from 
+GBIF 
+ 
+
+
+===== PAGE 72 =====
+61 
+ 
+ 
+ 
+
+
+===== PAGE 73 =====
+62 
+ 
+ 
+APPENDIX E 
+Online Occurrence Data Map 
+ 
+Figure E.1 Map from GBIF of Occurrence Data of All Selected Species 
+
+
+===== PAGE 74 =====
+63 
+ 
+ 
+APPENDIX F 
+Earth Engine Data Catalog Dataset Maps 
+ 
+Figure F.1 Median of Tree Coverage Change Map 
+
+
+===== PAGE 75 =====
+64 
+ 
+ 
+ 
+Figure F.2 Terrain Slope Map 
+ 
+Figure F.3 Soil Coarse Fragments Contents Map 
+
+
+===== PAGE 76 =====
+65 
+ 
+ 
+ 
+Figure F.4 Terrain Aspect Map 
+ 
+Figure F.5 Terrain Elevation Map 
+
+
+===== PAGE 77 =====
+66 
+ 
+ 
+ 
+Figure F.6 Annual Precipitation Map 
+ 
+
+
+===== PAGE 78 =====
+67 
+ 
+ 
+APPENDIX G 
+Validation of Evaluation Forms 
+ 
+
+
+===== PAGE 79 =====
+68 
+ 
+ 
+
+
+===== PAGE 80 =====
+69 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 81 =====
+70 
+ 
+ 
+APPENDIX H 
+Evaluation Forms 
+ 
+
+
+===== PAGE 82 =====
+71 
+ 
+ 
+
+
+===== PAGE 83 =====
+72 
+ 
+ 
+
+
+===== PAGE 84 =====
+73 
+ 
+ 
+
+
+===== PAGE 85 =====
+74 
+ 
+ 
+
+
+===== PAGE 86 =====
+75 
+ 
+ 
+
+
+===== PAGE 87 =====
+76 
+ 
+ 
+
+
+===== PAGE 88 =====
+77 
+ 
+ 
+
+
+===== PAGE 89 =====
+78 
+ 
+ 
+
+
+===== PAGE 90 =====
+79 
+ 
+ 
+
+
+===== PAGE 91 =====
+80 
+ 
+ 
+
+
+===== PAGE 92 =====
+81 
+ 
+ 
+
+
+===== PAGE 93 =====
+82 
+ 
+ 
+
+
+===== PAGE 94 =====
+83 
+ 
+ 
+CURRICULUM VITAE 
+ 

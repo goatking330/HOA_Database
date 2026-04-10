@@ -1,0 +1,172 @@
+s<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOA Admin View Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f4f8f8;
+            --panel: #ffffff;
+            --ink: #102a2e;
+            --muted: #5c7b80;
+            --line: #d8e6e8;
+            --ok-bg: #dcfce7;
+            --ok-ink: #166534;
+            --partial-bg: #fef3c7;
+            --partial-ink: #92400e;
+            --block-bg: #fee2e2;
+            --block-ink: #991b1b;
+            --hero-a: #0f766e;
+            --hero-b: #0e7490;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Manrope", sans-serif;
+            color: var(--ink);
+            background: radial-gradient(circle at 10% 0%, #d7f5ee 0%, var(--bg) 45%);
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 24px 16px 36px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, var(--hero-a), var(--hero-b));
+            color: #fff;
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .hero h1 { margin: 0 0 6px; font-size: 28px; }
+        .hero p { margin: 0; opacity: .9; }
+
+        .grid {
+            margin-top: 18px;
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .label { color: var(--muted); font-size: 13px; }
+        .value { margin-top: 6px; font-size: 24px; font-weight: 800; }
+
+        .section {
+            margin-top: 18px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .section h2 { margin: 0 0 10px; font-size: 18px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .ok { background: var(--ok-bg); color: var(--ok-ink); }
+        .partial { background: var(--partial-bg); color: var(--partial-ink); }
+        .block { background: var(--block-bg); color: var(--block-ink); }
+
+        ul { margin: 8px 0 0; padding-left: 18px; }
+        li { margin: 6px 0; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="hero">
+            <h1>Operational Admin (Staff) View</h1>
+            <p>Purpose: day-to-day HOA operations without full system governance powers.</p>
+        </header>
+
+        <div class="grid">
+            <div class="card"><div class="label">Members</div><div class="value">Manage</div></div>
+            <div class="card"><div class="label">Finance</div><div class="value">Record + Monitor</div></div>
+            <div class="card"><div class="label">Documents</div><div class="value">Create + Track</div></div>
+            <div class="card"><div class="label">Approvals</div><div class="value">View Only</div></div>
+        </div>
+
+        <section class="section">
+            <h2>Capability Matrix (Admin/Staff)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Area</th>
+                        <th>Expected Permission</th>
+                        <th>Current State</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Member creation/update</td>
+                        <td>Create/edit residents and contacts</td>
+                        <td><span class="pill ok">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>Finance operations</td>
+                        <td>Record contributions and transactions</td>
+                        <td><span class="pill ok">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>Document creation</td>
+                        <td>Submit docs for review</td>
+                        <td><span class="pill ok">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>Approval decisions</td>
+                        <td>Approve/reject documents</td>
+                        <td><span class="pill block">Restricted</span></td>
+                    </tr>
+                    <tr>
+                        <td>Admin account creation</td>
+                        <td>Create other admins</td>
+                        <td><span class="pill block">Restricted</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>What Still Looks Missing (UI/Feature)</h2>
+            <ul>
+                <li><span class="pill partial">Partial</span> Real file upload storage for documents (currently metadata-first workflow).</li>
+                <li><span class="pill partial">Partial</span> User-friendly approve/reject reason history filtering.</li>
+                <li><span class="pill partial">Partial</span> Form validation UX (inline help and strict format checks for phone/ref numbers).</li>
+                <li><span class="pill block">Missing</span> Password reset/change profile flow for admins.</li>
+                <li><span class="pill block">Missing</span> Role-aware menu hiding (show only allowed actions per role).</li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>
